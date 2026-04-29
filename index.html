@@ -1,0 +1,3539 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Team Role Optimizer</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+:root {
+  --bg:          #ffffff;
+  --bg2:         #000000;
+  --card:        #000000;
+  --card-hover:  #1c1f28;
+  --border:      rgba(255,255,255,0.07);
+  --border-mid:  rgba(255,255,255,0.12);
+  --text:        #e8eaf2;
+  --muted:       #7c8499;
+  --faint:       #3e4455;
+  --amber:       #ffffff;
+  --amber-dim:   rgba(27,166,35,0.12);
+  --amber-glow:  rgba(24,166,35,0.25);
+  --blue:        #5b8ef0;
+  --blue-dim:    rgba(91,142,240,0.12);
+  --green:       #52c97e;
+  --green-dim:   rgba(82,201,126,0.12);
+  --shadow-sm:   0 2px 12px rgba(0,0,0,0.4);
+  --shadow-md:   0 8px 32px rgba(0,0,0,0.5);
+  --shadow-lg:   0 20px 60px rgba(0,0,0,0.6);
+  --r-sm:        10px;
+  --r-md:        16px;
+  --r-lg:        22px;
+  --r-xl:        28px;
+  --font-display: 'Cambria', Georgia, serif;
+  --font-body:    'Aptos', 'Aptos Display', Calibri, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(245,166,35,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(91,142,240,0.05) 0%, transparent 60%);
+}
+
+button, input, select, textarea {
+  font-family: var(--font-body);
+  font-size: inherit;
+}
+
+/* ─── Layout ─── */
+.app-shell {
+  width: min(1260px, calc(100% - 40px));
+  margin: 44px auto 96px;
+}
+
+/* ─── Hero ─── */
+.hero-card {
+  background: linear-gradient(135deg, #181c27 0%, #13161f 100%);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-xl);
+  padding: 48px 52px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123,166,35,0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  bottom: -40px; left: 30%;
+  width: 500px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(123,166,35,0.2), transparent);
+  pointer-events: none;
+}
+
+.hero-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px; height: 1px;
+  background: var(--amber);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  max-width: 700px;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+h4 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+p { line-height: 1.65; }
+
+.hero-copy {
+  color: var(--muted);
+  font-size: 0.97rem;
+  max-width: 640px;
+  line-height: 1.7;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(123,166,35,0.3);
+  background: var(--amber-dim);
+  color: var(--amber);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pill::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 6px var(--amber);
+}
+
+/* ─── Workspace grid ─── */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* ─── Cards ─── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.survey-card,
+.result-card,
+.roster-card,
+#teamReportCard {
+  padding: 36px;
+}
+
+.results-stack {
+  display: grid;
+  gap: 0;
+  align-content: start;
+}
+
+.result-card {
+  position: sticky;
+  top: 20px;
+  transition: background 0.3s ease;
+}
+
+/* ─── Section headings ─── */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading.compact {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-label::before {
+  content: "";
+  width: 14px; height: 1px;
+  background: var(--amber);
+}
+
+.section-heading > p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  max-width: 260px;
+  text-align: right;
+  line-height: 1.5;
+}
+
+/* ─── Form ─── */
+#surveyForm {
+  display: grid;
+  gap: 16px;
+}
+
+.question-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.question-card:hover {
+  background: rgba(255,255,255,0.03);
+  border-color: var(--border-mid);
+}
+
+.question-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.question-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #a8b0c2;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+input, select, textarea {
+  min-height: 48px;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-sm);
+  padding: 11px 14px;
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237c8499' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+select option {
+  background: #1c1f28;
+  color: var(--text);
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+input::placeholder, textarea::placeholder { color: var(--faint); }
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(245,166,35,0.5);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.08);
+  background: rgba(255,255,255,0.06);
+}
+
+input[type="number"] { -moz-appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+/* ─── Chips ─── */
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.chip {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-sm);
+  background: rgba(255,255,255,0.03);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.chip:hover {
+  border-color: rgba(245,166,35,0.4);
+  background: var(--amber-dim);
+  color: var(--text);
+}
+
+.chip input[type="checkbox"] {
+  min-height: 0;
+  width: 16px; height: 16px;
+  margin: 0;
+  accent-color: var(--amber);
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--card);
+  border: 1px solid var(--border-mid);
+}
+
+.chip:has(input:checked) {
+  border-color: rgba(245,166,35,0.5);
+  background: var(--amber-dim);
+  color: var(--amber);
+}
+
+.field-help {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.micro-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ─── Buttons ─── */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.form-actions { padding-top: 4px; }
+
+.compact-actions {
+  align-items: center;
+  justify-content: flex-end;
+}
+
+button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+button:hover { transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+button:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+#generateBtn {
+  background: linear-gradient(135deg, #5bb8f5 0%, #2e9de4 100%);
+  color: #0d0f14;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(91,184,245,0.3);
+}
+
+#generateBtn:hover {
+  box-shadow: 0 6px 28px rgba(91,184,245,0.45);
+}
+
+.secondary {
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  border: 1px solid var(--border-mid);
+}
+
+.secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.ghost:hover {
+  color: var(--text);
+  border-color: var(--border-mid);
+}
+
+/* ─── Empty state ─── */
+.empty-state { min-height: 600px; }
+
+.empty-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+.empty-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.empty-copy {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  max-width: 300px;
+}
+
+#emptyResultState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 440px;
+  text-align: center;
+}
+
+/* ─── Result content ─── */
+.result-banner {
+  padding: 22px;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, rgba(245,166,35,0.07) 0%, rgba(255,255,255,0.02) 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.result-name {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.result-banner h3 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--amber);
+  margin-bottom: 0;
+}
+
+.confidence-badge {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(82,201,126,0.3);
+  background: var(--green-dim);
+  color: var(--green);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.result-summary {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin: 18px 0 0;
+}
+
+/* ─── Score panel ─── */
+.score-panel {
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: rgba(255,255,255,0.015);
+}
+
+.score-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.score-panel-header h4 { margin-bottom: 0; }
+
+.score-panel-header span {
+  font-size: 0.78rem;
+  color: var(--faint);
+  font-weight: 500;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.score-bars { display: grid; gap: 14px; }
+
+.score-row { display: grid; gap: 7px; }
+
+.score-row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.score-row-head span:last-child {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.score-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amber) 0%, #f5c842 100%);
+  width: 0%;
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Detail blocks ─── */
+.detail-block {
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: rgba(255,255,255,0.015);
+}
+
+.detail-block h4 { margin-bottom: 14px; }
+
+.detail-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.detail-heading-row h4 { margin-bottom: 0; }
+
+.detail-block ul,
+.info-list,
+#frictionList,
+#planList {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.detail-block li,
+#frictionList li,
+#planList li,
+.info-list li {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  padding-left: 18px;
+  position: relative;
+}
+
+.detail-block li::before,
+#frictionList li::before,
+#planList li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+
+.two-up {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ─── Roster card ─── */
+.roster-card {
+  margin-top: 24px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.team-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: rgba(255,255,255,0.02);
+}
+
+.team-size-field { max-width: 200px; }
+
+.member-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.empty-list {
+  color: var(--faint);
+  font-size: 0.9rem;
+  font-style: italic;
+  grid-column: 1/-1;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.member-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: rgba(255,255,255,0.025);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.member-card:hover {
+  border-color: var(--border-mid);
+  background: rgba(255,255,255,0.04);
+}
+
+.member-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.member-card p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.member-meta {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--blue-dim);
+  border: 1px solid rgba(91,142,240,0.2);
+  color: var(--blue);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.member-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.team-actions { margin-top: 24px; }
+
+/* ─── Team report card ─── */
+#teamReportCard {
+  margin-top: 24px;
+  animation: fadeUp 0.5s ease both;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+  gap: 28px;
+}
+
+.assignment-list { display: grid; gap: 16px; }
+
+.assignment-card {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: rgba(255,255,255,0.025);
+}
+
+.assignment-card h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--amber);
+}
+
+.assignment-card p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.assignment-card ul {
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.assignment-card li {
+  font-size: 0.88rem;
+  color: var(--muted);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.assignment-card li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--faint);
+}
+
+.assignment-note {
+  font-size: 0.82rem;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+#frictionList, #planList {
+  padding: 20px 22px 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: rgba(255,255,255,0.02);
+  margin-bottom: 16px;
+}
+
+/* ─── Toggle row ─── */
+.toggle-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.toggle-row input {
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--amber);
+}
+
+/* ─── Divider numbers ─── */
+.stat-strip {
+  display: flex;
+  gap: 40px;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.stat-item { display: grid; gap: 4px; }
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--amber);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ─── Animations ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.survey-card { animation: fadeUp 0.6s 0.1s ease both; }
+.result-card  { animation: fadeUp 0.6s 0.15s ease both; }
+
+/* ─── Member count badge ─── */
+#memberCount {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--amber-dim);
+  border: 1px solid rgba(245,166,35,0.25);
+  color: var(--amber);
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+/* ─── Team summary line ─── */
+#teamSummary {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ─── Hidden ─── */
+.hidden { display: none !important; }
+
+/* ─── Path chooser ─── */
+.path-chooser {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.path-option {
+  flex: 1;
+  min-height: auto;
+  padding: 16px 18px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border-mid);
+  background: rgba(255,255,255,0.025);
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.path-option:hover {
+  transform: translateY(-1px);
+  border-color: rgba(245,166,35,0.35);
+  background: rgba(245,166,35,0.04);
+}
+
+.path-option.path-active {
+  border-color: rgba(91,184,245,0.55);
+  background: rgba(91,184,245,0.08);
+  color: var(--text);
+  box-shadow: 0 0 0 1px rgba(91,184,245,0.15);
+}
+
+.path-icon {
+  font-size: 1.1rem;
+  color: var(--amber);
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.path-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: inherit;
+  line-height: 1.2;
+}
+
+.path-option.path-active .path-label { color: #5bb8f5; }
+
+.path-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.path-divider {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  padding: 0 4px;
+}
+
+@media (max-width: 560px) {
+  .path-chooser { flex-direction: column; }
+  .path-divider { padding: 0; }
+}
+
+/* ─── Assignment Section ─── */
+.assignment-section {
+  margin-top: 24px;
+  animation: fadeUp 0.6s 0.15s ease both;
+}
+
+.assignment-section .section-heading {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+}
+
+.assignment-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.assignment-toggle-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.assignment-toggle-label h2 { margin-bottom: 0; }
+
+.assignment-toggle-label p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.toggle-switch-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--faint);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 18px; height: 18px;
+  left: 3px; top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--amber);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+.toggle-switch-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.assignment-body {
+  display: none;
+  margin-top: 20px;
+}
+
+.assignment-body.visible { display: block; }
+
+.assignment-input-area {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: rgba(255,255,255,0.02);
+  margin-bottom: 16px;
+}
+
+.assignment-input-area label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #a8b0c2;
+}
+
+.assignment-analyze-btn {
+  background: linear-gradient(135deg, #e69b1f 0%, #c97d10 100%);
+  color: #0d0f14;
+  font-weight: 700;
+  min-height: 48px;
+  padding: 0 24px;
+  border: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 20px rgba(245,166,35,0.3);
+  margin-top: 14px;
+}
+
+.assignment-analyze-btn:hover { box-shadow: 0 6px 28px rgba(245,166,35,0.45); transform: translateY(-1px); }
+.assignment-analyze-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* Extracted roles grid */
+.extracted-roles-wrap {
+  display: none;
+  margin-top: 20px;
+}
+
+.extracted-roles-wrap.visible { display: block; }
+
+.extracted-roles-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.extracted-roles-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0;
+}
+
+.extracted-roles-header p {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.roles-select-hint {
+  font-size: 0.8rem;
+  color: var(--amber);
+  font-weight: 600;
+  padding: 5px 12px;
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 999px;
+  background: var(--amber-dim);
+  white-space: nowrap;
+}
+
+.extracted-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ext-role-card {
+  padding: 18px;
+  border: 1.5px solid var(--border-mid);
+  border-radius: var(--r-md);
+  background: rgba(255,255,255,0.025);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative;
+  user-select: none;
+}
+
+.ext-role-card:hover {
+  border-color: rgba(245,166,35,0.4);
+  background: rgba(245,166,35,0.04);
+}
+
+.ext-role-card.selected {
+  border-color: rgba(245,166,35,0.6);
+  background: var(--amber-dim);
+  box-shadow: 0 0 0 1px rgba(245,166,35,0.2);
+}
+
+.ext-role-card .check-mark {
+  position: absolute;
+  top: 10px; right: 12px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: #0d0f14;
+  font-size: 11px;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.ext-role-card.selected .check-mark { display: flex; }
+
+.ext-role-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.ext-role-card.selected .ext-role-name { color: var(--amber); }
+
+.ext-role-tasks {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 4px;
+}
+
+.ext-role-tasks li {
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.4;
+}
+
+.ext-role-tasks li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--faint);
+}
+
+.confirm-roles-btn {
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  border: 1px solid var(--border-mid);
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+  display: none;
+}
+
+.confirm-roles-btn:hover { background: rgba(255,255,255,0.1); }
+.confirm-roles-btn.visible { display: inline-flex; align-items: center; gap: 8px; }
+
+.selected-roles-banner {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: var(--r-md);
+  background: var(--amber-dim);
+  margin-top: 16px;
+}
+
+.selected-roles-banner.visible { display: flex; }
+
+.selected-roles-banner p {
+  font-size: 0.85rem;
+  color: var(--amber);
+  font-weight: 600;
+  flex: 1;
+}
+
+.selected-role-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(245,166,35,0.2);
+  border: 1px solid rgba(245,166,35,0.4);
+  color: var(--amber);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.clear-assignment-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  min-height: 0;
+}
+
+.clear-assignment-btn:hover { color: var(--text); transform: none; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ─── Responsive ─── */
+@media (max-width: 1100px) {
+  .workspace, .team-grid { grid-template-columns: 1fr; }
+  .result-card { position: static; }
+  .stat-strip { gap: 24px; }
+}
+
+@media (max-width: 760px) {
+  .app-shell { width: calc(100% - 24px); margin-top: 16px; }
+  .hero-card { padding: 28px 24px; }
+  .survey-card, .result-card, .roster-card, #teamReportCard { padding: 24px 20px; }
+  .two-col, .chip-grid, .two-up { grid-template-columns: 1fr; }
+  .hero-topline, .section-heading, .result-banner { flex-direction: column; }
+  .section-heading > p { text-align: left; max-width: none; }
+  .action-row, .compact-actions, .team-settings { flex-direction: column; align-items: stretch; }
+  button { width: 100%; }
+  .empty-state { min-height: 0; }
+  .stat-strip { gap: 20px; flex-wrap: wrap; }
+  h1 { font-size: 2rem; }
+}
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+
+    <!-- ── Hero ── -->
+    <section class="hero-card">
+      <div class="hero-topline">
+        <div>
+          <p class="eyebrow">AI Team Role Optimizer</p>
+          <h1>Assign professional<br>titles that actually fit.</h1>
+        </div>
+        <span class="pill">100% Local</span>
+      </div>
+      <p class="hero-copy">
+        Fill out your details, let the tool generate a recommended title, task list and collaboration notes. No data is sent anywhere, it runs entirely on your device.
+      </p>
+      <div class="stat-strip">
+        <div class="stat-item"><span class="stat-num">6</span><span class="stat-label">Role types</span></div>
+        <div class="stat-item"><span class="stat-num">12</span><span class="stat-label">Max team size</span></div>
+        <div class="stat-item"><span class="stat-num">∞</span><span class="stat-label">Iterations</span></div>
+      </div>
+    </section>
+
+    <!-- ── Assignment Section ── -->
+    <section class="card assignment-section" id="assignmentSection">
+      <div style="padding: 28px 36px;">
+        <div class="assignment-toggle-row">
+          <div class="assignment-toggle-label">
+            <p class="section-label">Optional Step</p>
+            <h2>Assignment-specific roles</h2>
+            <p>Paste your assignment details and let AI extract the key roles needed. Pick 2 roles you're interested in before filling out the rest of your profile.</p>
+          </div>
+          <div class="toggle-switch-wrap">
+            <span class="toggle-switch-label" id="toggleLabel">Off</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="assignmentToggle" onchange="toggleAssignmentSection()"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="assignment-body" id="assignmentBody">
+          <div class="assignment-input-area">
+            <label>
+              Paste Assignment Details
+              <textarea id="assignmentText" rows="6" placeholder="Paste your assignment brief, rubric, deliverables, or project description here. The AI will extract the key roles needed and suggest tasks for each..."></textarea>
+            </label>
+            <button type="button" class="assignment-analyze-btn" id="analyzeAssignmentBtn" onclick="analyzeAssignment()">
+              ✦ Extract Roles from Assignment
+            </button>
+          </div>
+
+          <!-- Extracted roles -->
+          <div class="extracted-roles-wrap" id="extractedRolesWrap">
+            <div class="extracted-roles-header">
+              <div>
+                <h3>Roles needed for this assignment</h3>
+                <p>Select up to 2 roles you think you'd be good at</p>
+              </div>
+              <span class="roles-select-hint" id="selectionCount">0 / 2 selected</span>
+            </div>
+            <div class="extracted-roles-grid" id="extractedRolesGrid"></div>
+
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <button type="button" class="confirm-roles-btn" id="confirmRolesBtn" onclick="confirmRoleSelection()">
+                ✓ Confirm Selection & Continue
+              </button>
+              <button type="button" class="clear-assignment-btn" onclick="clearAssignment()">Clear & re-paste</button>
+            </div>
+
+            <div class="selected-roles-banner" id="selectedRolesBanner">
+              <p>Proceeding with your selected roles:</p>
+              <span class="selected-role-tag" id="selectedTag1"></span>
+              <span class="selected-role-tag" id="selectedTag2" style="display:none"></span>
+              <button type="button" class="clear-assignment-btn" onclick="clearConfirmedRoles()" style="margin-left:auto;">Change</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Main workspace ── -->
+    <section class="workspace">
+
+      <!-- Survey -->
+      <section class="card survey-card">
+        <div class="section-heading" style="flex-direction:column; gap:20px;">
+          <div>
+            <p class="section-label">Input Survey</p>
+            <h2>Team member profile</h2>
+          </div>
+          <div class="path-chooser">
+            <button type="button" class="path-option path-active" id="pathGenerate" onclick="setPath('generate')">
+              <span class="path-icon">✦</span>
+              <span class="path-label">Generate Title</span>
+              <span class="path-desc">Get a role recommendation for one person</span>
+            </button>
+            <div class="path-divider">or</div>
+            <button type="button" class="path-option" id="pathSave" onclick="setPath('save')">
+              <span class="path-icon">⊕</span>
+              <span class="path-label">Save to Team List</span>
+              <span class="path-desc">Add this person to a multi-member team</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="surveyForm" novalidate>
+
+          <section class="question-card">
+            <p class="question-title">Basics</p>
+            <div class="grid two-col">
+              <label>
+                Person's Name
+                <input type="text" id="name" name="name" required placeholder="e.g., Michael Smith" />
+              </label>
+              <label>
+                Leadership Preference
+                <select id="leadership" name="leadership" required>
+                  <option value="">Select an option</option>
+                  <option value="lead">Usually leads the team</option>
+                  <option value="balanced">Can lead or support</option>
+                  <option value="support">Usually supports the team</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="question-card">
+            <p class="question-title">Strengths</p>
+            <p class="field-help" style="margin-top:0; margin-bottom:14px;">Choose up to 5 strengths.</p>
+            <div class="chip-grid">
+              <label class="chip"><input type="checkbox" name="strengths" value="organizing" /> Organizing</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="research" /> Research</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="presenting" /> Presenting</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="writing" /> Writing</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="analysis" /> Data Analysis</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="slides" /> Slide Design</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="communication" /> Communication</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="leadership" /> Leadership</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="problemSolving" /> Problem Solving</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="detail" /> Detail Oriented</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="creativity" /> Creativity</label>
+              <label class="chip"><input type="checkbox" name="strengths" value="timeManagement" /> Time Management</label>
+            </div>
+          </section>
+
+          <section class="question-card">
+            <p class="question-title">Task Style</p>
+            <div class="grid two-col">
+              <label>
+                Preferred Task Type
+                <select id="preferredTask" name="preferredTask" required>
+                  <option value="">Select an option</option>
+                  <option value="planning">Planning and coordination</option>
+                  <option value="research">Research and information gathering</option>
+                  <option value="analysis">Data and problem solving</option>
+                  <option value="writing">Writing and refining deliverables</option>
+                  <option value="presenting">Presenting and explaining ideas</option>
+                  <option value="communication">Team communication</option>
+                </select>
+              </label>
+              <label>
+                Structure Preference
+                <select id="structure" name="structure" required>
+                  <option value="">Select an option</option>
+                  <option value="structured">Prefers clear structure</option>
+                  <option value="balanced">Likes some structure and some flexibility</option>
+                  <option value="flexible">Prefers flexibility</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="question-card">
+            <p class="question-title">Work Style</p>
+            <div class="grid two-col">
+              <label>
+                Work Pace
+                <select id="workPace" name="workPace" required>
+                  <option value="">Select an option</option>
+                  <option value="early">Finishes tasks early</option>
+                  <option value="steady">Works steadily over time</option>
+                  <option value="deadline">Works best close to deadlines</option>
+                </select>
+              </label>
+              <label>
+                Collaboration Style
+                <select id="workPreference" name="workPreference" required>
+                  <option value="">Select an option</option>
+                  <option value="independent">Mostly independent</option>
+                  <option value="mixed">Balanced independent and team work</option>
+                  <option value="collaborative">Highly collaborative</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="question-card">
+            <p class="question-title">Communication</p>
+            <div class="grid two-col">
+              <label>
+                Preferred Communication Channel
+                <select id="channel" name="channel" required>
+                  <option value="">Select an option</option>
+                  <option value="chat">Chat / text</option>
+                  <option value="email">Email</option>
+                  <option value="meetings">Live meetings</option>
+                </select>
+              </label>
+              <label>
+                Update Frequency
+                <select id="updateFrequency" name="updateFrequency" required>
+                  <option value="">Select an option</option>
+                  <option value="daily">Daily check-ins</option>
+                  <option value="twiceWeekly">Twice per week</option>
+                  <option value="weekly">Weekly summaries</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="question-card">
+            <p class="question-title">Availability</p>
+            <div class="grid two-col">
+              <label>
+                Available Hours Per Week
+                <input type="number" id="hours" name="hours" min="1" max="40" required placeholder="e.g., 8" />
+              </label>
+              <label>
+                Biggest Team Frustration
+                <select id="frustration" name="frustration" required>
+                  <option value="">Select an option</option>
+                  <option value="missedDeadlines">Missed deadlines</option>
+                  <option value="unclearRoles">Unclear roles</option>
+                  <option value="poorCommunication">Poor communication</option>
+                  <option value="unevenWorkload">Uneven workload</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="question-card">
+            <p class="question-title">Requirements</p>
+            <div class="grid">
+              <label>
+                Paste Project Requirements
+                <textarea id="requirementsText" rows="6" placeholder="Paste deadlines, deliverables, rubric items, presentation requirements, report sections, or key team expectations here."></textarea>
+              </label>
+            </div>
+            <p class="field-help">Paste requirements once — they stay in place for the next team member unless you change or clear them.</p>
+          </section>
+
+          <div class="action-row form-actions">
+            <button type="button" id="generateBtn">Generate Title</button>
+            <button type="button" id="saveMemberBtn" class="secondary hidden">Save to Team List</button>
+            <button type="button" id="resetBtn" class="ghost">Reset Form</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Results panel -->
+      <aside class="results-stack">
+        <section class="card result-card empty-state" id="resultCard" aria-live="polite">
+          <div class="section-heading compact">
+            <div>
+              <p class="section-label">Generated Output</p>
+              <h2>Title recommendation</h2>
+            </div>
+            <button type="button" id="exportProfileBtn" class="secondary hidden">Export Report</button>
+          </div>
+
+          <div id="emptyResultState">
+            <div class="empty-icon">✦</div>
+            <p class="empty-title">No title generated yet</p>
+            <p class="empty-copy">Fill out a member profile and click <strong>Generate Title</strong> to see results here.</p>
+          </div>
+
+          <div id="resultContent" class="hidden">
+            <div class="result-banner">
+              <div>
+                <p class="result-name" id="resultName"></p>
+                <h3 id="resultTitle"></h3>
+              </div>
+              <div class="confidence-badge" id="confidenceBadge"></div>
+            </div>
+
+            <p class="result-summary" id="resultSummary"></p>
+
+            <div class="score-panel">
+              <div class="score-panel-header">
+                <h4>Role Alignment Matrix</h4>
+                <span id="scoreNote"></span>
+              </div>
+              <div id="scoreBars" class="score-bars"></div>
+            </div>
+
+            <div class="detail-block">
+              <h4>Why this title fits</h4>
+              <ul id="fitReasons"></ul>
+            </div>
+
+            <div class="detail-block">
+              <div class="detail-heading-row">
+                <h4>Recommended tasks</h4>
+                <span id="taskSourceNote" class="micro-note"></span>
+              </div>
+              <ul id="taskList"></ul>
+            </div>
+
+            <div class="detail-block hidden" id="requirementsBlock">
+              <div class="detail-heading-row">
+                <h4>Requirement signals used</h4>
+                <span id="requirementMeta" class="micro-note"></span>
+              </div>
+              <ul id="requirementList"></ul>
+            </div>
+
+            <div class="detail-block two-up">
+              <div>
+                <h4>Possible friction points</h4>
+                <ul id="riskList"></ul>
+              </div>
+              <div>
+                <h4>Suggested collaboration style</h4>
+                <ul id="collaborationList"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <!-- ── Roster ── -->
+    <section class="card roster-card">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">Optional Team View</p>
+          <h2>Saved team members</h2>
+        </div>
+        <span id="memberCount">0 saved members</span>
+      </div>
+
+      <section class="team-settings">
+        <label class="team-size-field">
+          Full Team Size
+          <input type="number" id="expectedTeamSize" min="2" max="12" value="3" />
+        </label>
+        <p class="field-help">When this many people are saved, all team roles appear together.</p>
+      </section>
+
+      <div id="memberList" class="member-list empty-list">Saved people will appear here.</div>
+
+      <div class="action-row team-actions">
+        <button type="button" id="teamReportBtn" class="secondary">Generate Team Overview</button>
+        <button type="button" id="clearTeamBtn" class="ghost">Clear Team List</button>
+      </div>
+    </section>
+
+    <!-- ── Team report ── -->
+    <section class="card hidden" id="teamReportCard">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">Team Output</p>
+          <h2>Team collaboration overview</h2>
+        </div>
+        <div class="action-row compact-actions">
+          <p id="teamSummary"></p>
+          <button type="button" id="exportTeamBtn" class="secondary hidden">Export Team Report</button>
+        </div>
+      </div>
+
+      <div class="team-grid">
+        <div>
+          <h3>Assigned Titles</h3>
+          <div id="assignmentList" class="assignment-list"></div>
+        </div>
+        <div>
+          <h3>Predicted Friction Points</h3>
+          <ul id="frictionList"></ul>
+          <h3>Suggested Collaboration Plan</h3>
+          <ul id="planList"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+const form = document.getElementById("surveyForm");
+const generateBtn = document.getElementById("generateBtn");
+const saveMemberBtn = document.getElementById("saveMemberBtn");
+const resetBtn = document.getElementById("resetBtn");
+const teamReportBtn = document.getElementById("teamReportBtn");
+const clearTeamBtn = document.getElementById("clearTeamBtn");
+const exportProfileBtn = document.getElementById("exportProfileBtn");
+const exportTeamBtn = document.getElementById("exportTeamBtn");
+const expectedTeamSizeInput = document.getElementById("expectedTeamSize");
+const requirementsTextInput = document.getElementById("requirementsText");
+
+const resultCard = document.getElementById("resultCard");
+const emptyResultState = document.getElementById("emptyResultState");
+const resultContent = document.getElementById("resultContent");
+const resultName = document.getElementById("resultName");
+const resultTitle = document.getElementById("resultTitle");
+const confidenceBadge = document.getElementById("confidenceBadge");
+const resultSummary = document.getElementById("resultSummary");
+const scoreBars = document.getElementById("scoreBars");
+const scoreNote = document.getElementById("scoreNote");
+const fitReasons = document.getElementById("fitReasons");
+const taskList = document.getElementById("taskList");
+const taskSourceNote = document.getElementById("taskSourceNote");
+const requirementsBlock = document.getElementById("requirementsBlock");
+const requirementMeta = document.getElementById("requirementMeta");
+const requirementList = document.getElementById("requirementList");
+const riskList = document.getElementById("riskList");
+const collaborationList = document.getElementById("collaborationList");
+
+const memberCount = document.getElementById("memberCount");
+const memberList = document.getElementById("memberList");
+const teamReportCard = document.getElementById("teamReportCard");
+const teamSummary = document.getElementById("teamSummary");
+const assignmentList = document.getElementById("assignmentList");
+const frictionList = document.getElementById("frictionList");
+const planList = document.getElementById("planList");
+
+const savedMembers = [];
+let latestProfile = null;
+let latestTeamReport = null;
+let currentPath = "generate";
+
+function setPath(path) {
+  currentPath = path;
+  const genBtn = document.getElementById("generateBtn");
+  const saveBtn = document.getElementById("saveMemberBtn");
+  const pathGenEl = document.getElementById("pathGenerate");
+  const pathSaveEl = document.getElementById("pathSave");
+
+  if (path === "generate") {
+    genBtn.classList.remove("hidden");
+    saveBtn.classList.add("hidden");
+    pathGenEl.classList.add("path-active");
+    pathSaveEl.classList.remove("path-active");
+  } else {
+    genBtn.classList.add("hidden");
+    saveBtn.classList.remove("hidden");
+    pathGenEl.classList.remove("path-active");
+    pathSaveEl.classList.add("path-active");
+  }
+}
+
+const roleLibrary = {
+  "Project Manager": {
+    summary: "Best for coordinating timelines, keeping the team organized, and making sure work gets finished on schedule.",
+    tasks: [
+      "Set deadlines, owners, and milestone check-ins.",
+      "Keep the group focused on priorities and next steps.",
+      "Resolve confusion around task ownership early."
+    ]
+  },
+  "Research Lead": {
+    summary: "Best for gathering strong evidence, structuring source material, and building the content foundation of the project.",
+    tasks: [
+      "Find and validate key sources quickly.",
+      "Organize research findings into useful takeaways.",
+      "Identify missing information before the team gets too far."
+    ]
+  },
+  "Presentation Lead": {
+    summary: "Best for turning ideas into a clear story, strong slides, and confident delivery.",
+    tasks: [
+      "Shape the final message and presentation flow.",
+      "Lead slide strategy and rehearsal planning.",
+      "Translate complex ideas into audience-friendly language."
+    ]
+  },
+  "Data & Analysis Lead": {
+    summary: "Best for problem solving, working with evidence, and creating analytical support for recommendations.",
+    tasks: [
+      "Analyze information and identify patterns that matter.",
+      "Turn data into practical project insight.",
+      "Check assumptions before decisions are finalized."
+    ]
+  },
+  "Editor & Quality Lead": {
+    summary: "Best for improving writing quality, consistency, and final polish before submission.",
+    tasks: [
+      "Refine the report for clarity and professionalism.",
+      "Check formatting, tone, and rubric alignment.",
+      "Catch issues before the final deadline."
+    ]
+  },
+  "Communications Coordinator": {
+    summary: "Best for keeping people aligned, maintaining updates, and reducing avoidable miscommunication.",
+    tasks: [
+      "Keep the team informed and connected.",
+      "Document key decisions and follow-ups.",
+      "Create a steady communication rhythm that reduces confusion."
+    ]
+  }
+};
+
+function createRoleScores() {
+  return Object.keys(roleLibrary).reduce((accumulator, role) => {
+    accumulator[role] = { score: 0, reasons: [] };
+    return accumulator;
+  }, {});
+}
+
+function addScore(scores, role, amount, reason) {
+  scores[role].score += amount;
+  if (reason) {
+    scores[role].reasons.push(reason);
+  }
+}
+
+function getCheckedValues(name) {
+  return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((node) => node.value);
+}
+
+function readForm() {
+  return {
+    name: document.getElementById("name").value.trim(),
+    leadership: document.getElementById("leadership").value,
+    strengths: getCheckedValues("strengths"),
+    preferredTask: document.getElementById("preferredTask").value,
+    structure: document.getElementById("structure").value,
+    workPace: document.getElementById("workPace").value,
+    workPreference: document.getElementById("workPreference").value,
+    channel: document.getElementById("channel").value,
+    updateFrequency: document.getElementById("updateFrequency").value,
+    hours: Number(document.getElementById("hours").value),
+    frustration: document.getElementById("frustration").value
+  };
+}
+
+function validateForm(data) {
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return false;
+  }
+
+  if (data.strengths.length === 0 || data.strengths.length > 5) {
+    alert("Please choose 1 to 5 strengths.");
+    return false;
+  }
+
+  return true;
+}
+
+function normalizeLabel(value, fallback) {
+  const map = {
+    lead: "leadership",
+    balanced: "balanced leadership",
+    support: "support-focused teamwork",
+    planning: "planning",
+    research: "research",
+    analysis: "analysis",
+    writing: "writing",
+    presenting: "presenting",
+    communication: "communication",
+    structured: "clear structure",
+    flexible: "flexibility",
+    early: "early delivery",
+    steady: "steady progress",
+    deadline: "deadline energy",
+    independent: "independent work",
+    mixed: "balanced teamwork",
+    collaborative: "collaborative work",
+    chat: "chat-based communication",
+    email: "email-based communication",
+    meetings: "live meetings",
+    daily: "daily updates",
+    twiceWeekly: "twice-weekly updates",
+    weekly: "weekly summaries",
+    missedDeadlines: "missed deadlines",
+    unclearRoles: "unclear roles",
+    poorCommunication: "poor communication",
+    unevenWorkload: "uneven workload"
+  };
+
+  return map[value] || fallback || value;
+}
+
+function scoreProfile(data) {
+  const scores = createRoleScores();
+  const has = (s) => data.strengths.includes(s);
+
+  // ── Strength signals ──────────────────────────────────────────────
+  if (has("organizing"))     addScore(scores, "Project Manager",          4, "organizing strength");
+  if (has("research"))       addScore(scores, "Research Lead",            4, "research strength");
+  if (has("presenting"))     addScore(scores, "Presentation Lead",        4, "presenting strength");
+  if (has("writing"))        addScore(scores, "Editor & Quality Lead",    4, "writing strength");
+  if (has("analysis"))       addScore(scores, "Data & Analysis Lead",     4, "analytical strength");
+  if (has("slides"))         addScore(scores, "Presentation Lead",        3, "slide design strength");
+  if (has("communication"))  addScore(scores, "Communications Coordinator", 4, "communication strength");
+  if (has("leadership"))     addScore(scores, "Project Manager",          3, "leadership strength");
+  if (has("problemSolving")) addScore(scores, "Data & Analysis Lead",     3, "problem-solving strength");
+  if (has("timeManagement")) addScore(scores, "Project Manager",          3, "time-management strength");
+  if (has("detail")) {
+    addScore(scores, "Editor & Quality Lead", 3, "detail orientation");
+    addScore(scores, "Data & Analysis Lead",  1, "detail orientation");
+  }
+  if (has("creativity")) {
+    addScore(scores, "Presentation Lead",         2, "creative strength");
+    addScore(scores, "Communications Coordinator", 1, "creative communication style");
+  }
+
+  // ── Preferred task (strongest single signal — weighted 5) ─────────
+  if (data.preferredTask === "planning")      addScore(scores, "Project Manager",            5, "prefers planning & coordination");
+  if (data.preferredTask === "research")      addScore(scores, "Research Lead",              5, "prefers research tasks");
+  if (data.preferredTask === "analysis")      addScore(scores, "Data & Analysis Lead",       5, "prefers analysis work");
+  if (data.preferredTask === "writing")       addScore(scores, "Editor & Quality Lead",      5, "prefers writing & refinement");
+  if (data.preferredTask === "presenting")    addScore(scores, "Presentation Lead",          5, "prefers presenting ideas");
+  if (data.preferredTask === "communication") addScore(scores, "Communications Coordinator", 5, "prefers keeping people aligned");
+
+  // ── Leadership tendency ───────────────────────────────────────────
+  if (data.leadership === "lead") {
+    addScore(scores, "Project Manager",            3, "natural leadership tendency");
+    addScore(scores, "Presentation Lead",          1, "comfort with visible ownership");
+    addScore(scores, "Communications Coordinator", -1, null); // coordinator is facilitative, not directive
+  }
+  if (data.leadership === "balanced") {
+    addScore(scores, "Communications Coordinator", 2, "flexible lead/support style");
+    addScore(scores, "Editor & Quality Lead",      1, "balanced contributor");
+  }
+  if (data.leadership === "support") {
+    addScore(scores, "Research Lead",         2, "support-oriented contributor");
+    addScore(scores, "Editor & Quality Lead", 2, "support-oriented executor");
+    addScore(scores, "Project Manager",       -3, null); // PMs must lead, not just support
+  }
+
+  // ── Structure preference ─────────────────────────────────────────
+  if (data.structure === "structured") {
+    addScore(scores, "Project Manager",      2, "values clear structure");
+    addScore(scores, "Editor & Quality Lead",1, "process-oriented");
+    addScore(scores, "Presentation Lead",   -1, null); // good presentations need flexibility
+  }
+  if (data.structure === "balanced") {
+    addScore(scores, "Communications Coordinator", 1, "balanced structure preference");
+    addScore(scores, "Research Lead",              1, "comfortable with adaptable workflows");
+  }
+  if (data.structure === "flexible") {
+    addScore(scores, "Presentation Lead",          2, "comfortable with open-ended work");
+    addScore(scores, "Communications Coordinator", 1, "adaptable style");
+    addScore(scores, "Project Manager",           -2, null); // PMs must impose structure
+    addScore(scores, "Editor & Quality Lead",     -1, null); // editing requires process discipline
+  }
+
+  // ── Work pace ────────────────────────────────────────────────────
+  if (data.workPace === "early") {
+    addScore(scores, "Project Manager",      2, "finishes work ahead of schedule");
+    addScore(scores, "Editor & Quality Lead",3, "early finisher means time to review and polish");
+    addScore(scores, "Presentation Lead",   -1, null); // presentation energy peaks near deadline
+  }
+  if (data.workPace === "steady") {
+    addScore(scores, "Research Lead",        2, "steady, sustained work style");
+    addScore(scores, "Data & Analysis Lead", 2, "consistent analytical workflow");
+  }
+  if (data.workPace === "deadline") {
+    addScore(scores, "Presentation Lead",    2, "peak energy close to delivery");
+    addScore(scores, "Communications Coordinator", 1, "comfortable in fast-moving end stage");
+    addScore(scores, "Project Manager",      -3, null); // deadline workers create downstream pressure as PMs
+    addScore(scores, "Editor & Quality Lead",-3, null); // editing needs buffer time, not last-minute sprints
+  }
+
+  // ── Work preference ───────────────────────────────────────────────
+  if (data.workPreference === "independent") {
+    addScore(scores, "Research Lead",        3, "prefers independent work");
+    addScore(scores, "Data & Analysis Lead", 2, "comfortable owning solo work");
+    addScore(scores, "Communications Coordinator", -3, null); // comms requires constant interaction
+    addScore(scores, "Project Manager",      -1, null);        // PM requires constant team engagement
+  }
+  if (data.workPreference === "mixed") {
+    addScore(scores, "Project Manager",      1, "balanced collaborator");
+    addScore(scores, "Editor & Quality Lead",1, "works well across team handoffs");
+  }
+  if (data.workPreference === "collaborative") {
+    addScore(scores, "Communications Coordinator", 3, "highly collaborative");
+    addScore(scores, "Presentation Lead",          2, "thrives in team-facing roles");
+    addScore(scores, "Research Lead",             -2, null); // research typically requires solitude
+    addScore(scores, "Data & Analysis Lead",      -1, null); // analysis is typically solo work
+  }
+
+  // ── Communication channel ─────────────────────────────────────────
+  if (data.channel === "chat") {
+    addScore(scores, "Communications Coordinator", 2, "fast, frequent communication style");
+    addScore(scores, "Project Manager",            1, "responsive coordinator");
+  }
+  if (data.channel === "email") {
+    addScore(scores, "Editor & Quality Lead", 2, "prefers structured written communication");
+    addScore(scores, "Research Lead",         1, "async written style");
+    addScore(scores, "Presentation Lead",    -1, null); // presentation delivery needs live comfort
+  }
+  if (data.channel === "meetings") {
+    addScore(scores, "Presentation Lead",    3, "comfortable and energized by live discussion");
+    addScore(scores, "Project Manager",      1, "meeting facilitator");
+    addScore(scores, "Research Lead",       -1, null); // researchers prefer async
+    addScore(scores, "Data & Analysis Lead",-1, null); // analysts prefer async focus time
+  }
+
+  // ── Update frequency ──────────────────────────────────────────────
+  if (data.updateFrequency === "daily") {
+    addScore(scores, "Communications Coordinator", 2, "prefers frequent updates");
+    addScore(scores, "Project Manager",            1, "active daily tracker");
+  }
+  if (data.updateFrequency === "twiceWeekly") {
+    addScore(scores, "Project Manager", 1, "regular check-in cadence");
+  }
+  if (data.updateFrequency === "weekly") {
+    addScore(scores, "Research Lead",              1, "comfortable with low-frequency async work");
+    addScore(scores, "Data & Analysis Lead",       1, "prefers focused work blocks");
+    addScore(scores, "Communications Coordinator",-1, null); // comms role needs more frequent touch
+  }
+
+  // ── Hours ─────────────────────────────────────────────────────────
+  if (data.hours >= 10) {
+    addScore(scores, "Project Manager",            1, "high availability for coordination");
+    addScore(scores, "Communications Coordinator", 1, "capacity for frequent touchpoints");
+  }
+  if (data.hours >= 6 && data.hours < 10) {
+    addScore(scores, "Project Manager",            1, "adequate availability");
+  }
+  if (data.hours <= 4) {
+    addScore(scores, "Editor & Quality Lead", 1, "focused high-value contribution style");
+    addScore(scores, "Project Manager",      -2, null); // PM requires consistent availability
+    addScore(scores, "Communications Coordinator", -1, null); // needs availability for coordination
+  }
+
+  // ── Frustration signals ───────────────────────────────────────────
+  if (data.frustration === "missedDeadlines") {
+    addScore(scores, "Project Manager",      2, "frustrated by missed deadlines — will enforce them");
+    addScore(scores, "Editor & Quality Lead",1, "quality and timeliness conscious");
+  }
+  if (data.frustration === "unclearRoles") {
+    addScore(scores, "Project Manager",            2, "values clear ownership — will create it");
+    addScore(scores, "Communications Coordinator", 1, "alignment-focused");
+  }
+  if (data.frustration === "poorCommunication") {
+    addScore(scores, "Communications Coordinator", 3, "will proactively fill communication gaps");
+    addScore(scores, "Project Manager",            1, "coordination-focused");
+  }
+  if (data.frustration === "unevenWorkload") {
+    addScore(scores, "Project Manager",      1, "fairness and accountability focus");
+    addScore(scores, "Editor & Quality Lead",1, "completeness and equity focus");
+  }
+
+  // ── Combination bonuses (signal clusters = stronger fit) ──────────
+  // PM: organizer + planner + leader
+  if (has("organizing") && data.preferredTask === "planning" && data.leadership === "lead") {
+    addScore(scores, "Project Manager", 4, "complete PM profile: organizer + planner + leader");
+  }
+  // PM: time management + structured + frustrated by missed deadlines
+  if (has("timeManagement") && data.structure === "structured" && data.frustration === "missedDeadlines") {
+    addScore(scores, "Project Manager", 3, "deadline-enforcer profile: time management + structure + deadline-sensitivity");
+  }
+  // Research Lead: research strength + independent + steady pace
+  if (has("research") && data.workPreference === "independent" && data.workPace === "steady") {
+    addScore(scores, "Research Lead", 4, "complete research profile: research strength + independent + steady");
+  }
+  // Research Lead: research + writing + async channel
+  if (has("research") && has("writing") && data.channel === "email") {
+    addScore(scores, "Research Lead", 3, "written research profile: research + writing + email communicator");
+  }
+  // Presentation Lead: presenting + live meetings + collaborative
+  if (has("presenting") && data.channel === "meetings" && data.workPreference === "collaborative") {
+    addScore(scores, "Presentation Lead", 4, "complete presenter profile: presenting + live meetings + collaborative");
+  }
+  // Presentation Lead: slides + creativity + flexible
+  if (has("slides") && has("creativity") && data.structure === "flexible") {
+    addScore(scores, "Presentation Lead", 3, "creative presenter profile: slides + creativity + flexible");
+  }
+  // Data Lead: analysis + problem solving + steady
+  if (has("analysis") && has("problemSolving") && data.workPace === "steady") {
+    addScore(scores, "Data & Analysis Lead", 4, "complete analyst profile: analysis + problem-solving + steady");
+  }
+  // Data Lead: analysis + independent + detail
+  if (has("analysis") && data.workPreference === "independent" && has("detail")) {
+    addScore(scores, "Data & Analysis Lead", 3, "precise analyst profile: analysis + independent + detail-oriented");
+  }
+  // Editor: writing + detail + early pace
+  if (has("writing") && has("detail") && data.workPace === "early") {
+    addScore(scores, "Editor & Quality Lead", 5, "complete editor profile: writing + detail + finishes early");
+  }
+  // Editor: writing + structured + deadline frustration
+  if (has("writing") && data.structure === "structured" && data.frustration === "missedDeadlines") {
+    addScore(scores, "Editor & Quality Lead", 3, "quality-focused editor: writing + structure + deadline consciousness");
+  }
+  // Comms: communication + collaborative + daily
+  if (has("communication") && data.workPreference === "collaborative" && data.updateFrequency === "daily") {
+    addScore(scores, "Communications Coordinator", 5, "complete comms profile: communication strength + collaborative + daily cadence");
+  }
+  // Comms: communication + chat + poor-comm frustration
+  if (has("communication") && data.channel === "chat" && data.frustration === "poorCommunication") {
+    addScore(scores, "Communications Coordinator", 4, "gap-filler profile: communication + chat + anti-miscommunication");
+  }
+
+  // ── Clamp scores to 0 minimum ─────────────────────────────────────
+  Object.keys(scores).forEach(role => {
+    if (scores[role].score < 0) scores[role].score = 0;
+  });
+
+  const ranking = Object.entries(scores)
+    .map(([role, details]) => ({
+      role,
+      score: details.score,
+      reasons: [...new Set(details.reasons.filter(Boolean))]
+    }))
+    .sort((left, right) => right.score - left.score);
+
+  const topRole = ranking[0];
+  const secondRole = ranking[1];
+  const topScore = topRole.score || 1;
+  const topPercent = ranking.map((item) => ({
+    ...item,
+    percent: Math.max(10, Math.round((item.score / topScore) * 100))
+  }));
+
+  return { ranking: topPercent, topRole, secondRole };
+}
+
+function buildConfidence(topScore, secondScore) {
+  const gap = topScore - secondScore;
+  if (gap >= 8)  return "High Fit";
+  if (gap >= 4)  return "Strong Fit";
+  if (gap >= 1)  return "Good Fit";
+  return "Split Profile";
+}
+
+function buildSummary(data, role, secondRole, requirementContext) {
+  const name = data.name.split(" ")[0];
+  const has = (s) => data.strengths.includes(s);
+  const req = requirementContext.usedRequirements ? " The recommended tasks below also reflect the pasted project requirements." : "";
+
+  // Explain the winning combination specific to each role
+  const winReasons = {
+    "Project Manager": () => {
+      const parts = [];
+      if (has("organizing") || has("leadership") || has("timeManagement")) parts.push("natural organizing and leadership instincts");
+      if (data.preferredTask === "planning") parts.push("a strong preference for planning work");
+      if (data.structure === "structured") parts.push("a structured approach to tasks");
+      if (data.workPace === "early") parts.push("a habit of finishing ahead of schedule");
+      return parts.length > 0 ? parts.join(", ") : "planning preference and coordination tendencies";
+    },
+    "Research Lead": () => {
+      const parts = [];
+      if (has("research")) parts.push("a clear research strength");
+      if (data.workPreference === "independent") parts.push("preference for working independently");
+      if (data.workPace === "steady") parts.push("a steady, sustained work pace");
+      return parts.length > 0 ? parts.join(", ") : "research orientation and independent work style";
+    },
+    "Presentation Lead": () => {
+      const parts = [];
+      if (has("presenting") || has("slides")) parts.push("strong presentation and slide skills");
+      if (data.channel === "meetings") parts.push("comfort with live discussion");
+      if (data.workPreference === "collaborative") parts.push("a collaborative energy");
+      return parts.length > 0 ? parts.join(", ") : "presentation strength and audience-facing style";
+    },
+    "Data & Analysis Lead": () => {
+      const parts = [];
+      if (has("analysis") || has("problemSolving")) parts.push("strong analytical and problem-solving ability");
+      if (data.workPreference === "independent") parts.push("comfort owning work independently");
+      if (data.workPace === "steady") parts.push("consistent, methodical execution");
+      return parts.length > 0 ? parts.join(", ") : "analytical strengths and structured thinking";
+    },
+    "Editor & Quality Lead": () => {
+      const parts = [];
+      if (has("writing")) parts.push("strong writing ability");
+      if (has("detail")) parts.push("sharp detail orientation");
+      if (data.workPace === "early") parts.push("early-finishing work habits that create review time");
+      return parts.length > 0 ? parts.join(", ") : "writing ability and quality consciousness";
+    },
+    "Communications Coordinator": () => {
+      const parts = [];
+      if (has("communication")) parts.push("a communication-first strength profile");
+      if (data.workPreference === "collaborative") parts.push("a highly collaborative style");
+      if (data.frustration === "poorCommunication") parts.push("strong motivation to prevent miscommunication");
+      return parts.length > 0 ? parts.join(", ") : "communication focus and team-facing orientation";
+    },
+  };
+
+  const reason = winReasons[role] ? winReasons[role]() : "the overall survey pattern";
+  const secondLine = secondRole
+    ? ` The closest alternative was ${secondRole.role}, but ${name}'s answers pointed more clearly toward ${role}.`
+    : "";
+
+  return `${name} is matched to ${role} based on ${reason}.${secondLine}${req}`;
+}
+
+function buildFitReasons(data, role, reasons) {
+  const personalized = [];
+  const name = data.name.split(" ")[0];
+  const has = (s) => data.strengths.includes(s);
+
+  // Role-specific opening reason — only references things the person actually answered
+  const roleLeadMap = {
+    "Project Manager": () => {
+      if (has("organizing") && data.leadership === "lead") return `${name} combines organizing strength with a natural tendency to lead — the two most important traits for making a PM role work.`;
+      if (has("organizing") && data.preferredTask === "planning") return `${name}'s organizing strength aligns directly with a stated preference for planning work — this role is built around exactly that combination.`;
+      if (data.preferredTask === "planning" && data.leadership === "lead") return `${name} both prefers planning tasks and tends to lead — the core behavioral profile of an effective project manager.`;
+      return `${name}'s answers pattern most strongly toward planning, coordination, and ownership — the defining characteristics of the Project Manager role.`;
+    },
+    "Research Lead": () => {
+      if (has("research") && data.workPreference === "independent") return `${name} has a stated research strength and prefers working independently — research is one of the few roles where those two things together produce the best results.`;
+      if (has("research") && data.workPace === "steady") return `${name}'s research strength combined with a steady work pace is a strong fit — thorough research rarely benefits from rushing.`;
+      if (data.preferredTask === "research" && data.workPreference === "independent") return `${name} prefers research tasks and works best independently — that combination naturally points to the Research Lead role.`;
+      return `${name}'s responses indicate a preference for evidence-gathering and a work style that suits independent, focused research work.`;
+    },
+    "Presentation Lead": () => {
+      if (has("presenting") && data.channel === "meetings") return `${name} lists presenting as a strength and prefers live meetings — both are direct indicators of comfort in audience-facing roles.`;
+      if (has("presenting") && data.workPreference === "collaborative") return `${name}'s presenting strength and collaborative work style are exactly what the Presentation Lead role demands.`;
+      if (has("slides") && has("creativity")) return `${name}'s slide design ability and creative strength are the core tools of the Presentation Lead role.`;
+      return `${name}'s profile points toward a comfort with being visible, crafting messages, and working with an audience in mind.`;
+    },
+    "Data & Analysis Lead": () => {
+      if (has("analysis") && has("problemSolving")) return `${name} selected both analysis and problem-solving as strengths — that combination is the clearest possible signal for the Data & Analysis Lead role.`;
+      if (has("analysis") && data.workPreference === "independent") return `${name}'s analytical strength combined with a preference for independent work makes them a natural fit for data and analysis responsibilities.`;
+      if (data.preferredTask === "analysis" && data.workPace === "steady") return `${name} prefers analysis tasks and works at a steady pace — methodical, sustained analytical work is exactly what this role demands.`;
+      return `${name}'s preference for analysis tasks and comfort with structured, evidence-based thinking matches the core demands of this role.`;
+    },
+    "Editor & Quality Lead": () => {
+      if (has("writing") && has("detail")) return `${name} has both writing ability and sharp detail orientation — that combination is what separates a good editor from someone who just proofreads.`;
+      if (has("writing") && data.workPace === "early") return `${name}'s writing strength and habit of finishing early are the two most useful qualities for an Editor & Quality Lead — good editing requires both skill and time.`;
+      if (has("detail") && data.workPace === "early") return `${name}'s detail orientation and early-finishing work habits mean they'll catch issues before the deadline, not after.`;
+      return `${name}'s profile points toward careful, quality-focused work — the kind of thoroughness this role depends on to protect the final product.`;
+    },
+    "Communications Coordinator": () => {
+      if (has("communication") && data.workPreference === "collaborative") return `${name} lists communication as a core strength and thrives in collaborative environments — this role is essentially those two things full-time.`;
+      if (has("communication") && data.frustration === "poorCommunication") return `${name} both values communication and gets frustrated when it breaks down — that combination creates strong motivation to do this role well, not just competently.`;
+      if (data.workPreference === "collaborative" && data.updateFrequency === "daily") return `${name}'s collaborative style and preference for frequent updates are strong behavioral signals for a coordination-heavy role.`;
+      return `${name}'s profile shows communication as a natural orientation — the kind of person who fills gaps in team awareness before being asked to.`;
+    },
+  };
+
+  const leadReason = roleLeadMap[role] ? roleLeadMap[role]() : null;
+  if (leadReason) personalized.push(leadReason);
+
+  // Supporting reasons — only added when the person actually has that signal
+  if (has("timeManagement") && role === "Project Manager") {
+    personalized.push(`Time management is a self-identified strength — keeping a team on schedule requires exactly that.`);
+  }
+  if (has("leadership") && role === "Project Manager" && personalized.length < 3) {
+    personalized.push(`${name} listed leadership as a strength, which reinforces the signal toward an ownership role.`);
+  }
+  if (data.workPace === "early" && (role === "Project Manager" || role === "Editor & Quality Lead") && personalized.length < 3) {
+    personalized.push(`${name} tends to finish work early — a meaningful advantage in a role where the team is depending on their output to move forward.`);
+  }
+  if (data.frustration === "missedDeadlines" && role === "Project Manager" && personalized.length < 3) {
+    personalized.push(`${name} is frustrated by missed deadlines — that personal sensitivity tends to make people more vigilant and effective in a scheduling role.`);
+  }
+  if (data.hours >= 10 && (role === "Project Manager" || role === "Communications Coordinator") && personalized.length < 3) {
+    personalized.push(`With ${data.hours} hours/week available, ${name} has the capacity to handle the consistent coordination this role requires.`);
+  }
+  if (data.structure === "structured" && role === "Editor & Quality Lead" && personalized.length < 3) {
+    personalized.push(`${name}'s preference for clear structure maps well to editing work, which requires systematic attention to standards rather than improvisation.`);
+  }
+  if (data.leadership === "support" && (role === "Research Lead" || role === "Editor & Quality Lead") && personalized.length < 3) {
+    personalized.push(`${name} describes themselves as a support-oriented contributor — research and editing roles deliver the most value precisely through that kind of behind-the-scenes execution.`);
+  }
+
+  // Fallback
+  if (personalized.length === 0) {
+    personalized.push(`The overall pattern of ${name}'s answers — preferred task, work style, and communication preferences — aligns most strongly with the ${role} role.`);
+  }
+
+  return personalized.slice(0, 4);
+}
+
+function buildRisks(data, role) {
+  const risks = [];
+  const name = data.name.split(" ")[0];
+
+  if (data.workPreference === "independent") {
+    risks.push(`${name} prefers working independently — they may become disengaged if the team requires constant check-ins or high-frequency syncs.`);
+  }
+
+  if (data.workPace === "deadline") {
+    risks.push(`${name} works best close to deadlines, which could compress the time other team members have to review or respond to their work.`);
+  }
+
+  if (data.frustration === "unclearRoles") {
+    risks.push(`${name} gets frustrated by unclear roles — make sure their ownership and scope are defined explicitly at the start.`);
+  }
+
+  if (data.frustration === "poorCommunication") {
+    risks.push(`${name} has flagged poor communication as a top frustration. They'll need the team to keep updates visible and timely.`);
+  }
+
+  if (data.frustration === "unevenWorkload") {
+    risks.push(`${name} is sensitive to uneven workloads — if they feel others aren't contributing fairly, it may affect their motivation.`);
+  }
+
+  if (data.hours <= 4) {
+    risks.push(`At ${data.hours} hours/week, ${name}'s capacity is limited. Their responsibilities should be tightly scoped so nothing critical is left waiting.`);
+  }
+
+  if (role === "Project Manager" && data.leadership === "lead") {
+    risks.push(`${name} naturally wants to lead. If another team member has the same tendency, decision authority needs to be established clearly early on.`);
+  }
+
+  if (role === "Presentation Lead" && data.structure === "structured") {
+    risks.push(`${name} prefers clear structure, but presentation work often evolves late. Locking content early will help them do their best work.`);
+  }
+
+  if (risks.length === 0) {
+    risks.push(`No major friction signals found for ${name}. Standard check-ins and clear milestones should be enough to keep them on track.`);
+  }
+
+  return risks.slice(0, 3);
+}
+
+function buildCollaborationTips(data, role) {
+  const tips = [];
+  const name = data.name.split(" ")[0];
+
+  const roleUsageMap = {
+    "Project Manager": `Give ${name} ownership of milestones, deadlines, and task tracking from day one — don't let this role be informal.`,
+    "Research Lead": `Bring ${name} in at the very start of the project so they can establish the evidence base before others begin building on it.`,
+    "Presentation Lead": `Loop ${name} in once the core content is settled — they work best when they can focus on narrative and polish rather than content gaps.`,
+    "Data & Analysis Lead": `Assign ${name} to any section of the project that needs structured thinking, evidence checking, or quantitative support.`,
+    "Editor & Quality Lead": `Plan a dedicated review window for ${name} before final submission — they need enough lead time to do the role properly.`,
+    "Communications Coordinator": `Have ${name} own the team update cadence and be the person who documents decisions after major discussions.`,
+  };
+  if (roleUsageMap[role]) tips.push(roleUsageMap[role]);
+
+  // Channel-specific tip
+  const channelMap = {
+    chat: `${name} prefers chat — use it for quick status updates and pin key decisions so they stay visible.`,
+    email: `${name} communicates best by email — send clear, structured summaries with action items rather than relying on verbal discussions.`,
+    meetings: `${name} prefers live meetings — schedule brief, focused syncs and follow up with written next steps afterward.`,
+  };
+  if (channelMap[data.channel]) tips.push(channelMap[data.channel]);
+
+  // Frequency tip
+  if (data.updateFrequency === "daily") {
+    tips.push(`${name} prefers daily check-ins — even a short async message will keep them feeling connected and on track.`);
+  } else if (data.updateFrequency === "twiceWeekly") {
+    tips.push(`${name} works well with twice-weekly check-ins — align these with key milestones where possible.`);
+  } else if (data.updateFrequency === "weekly") {
+    tips.push(`${name} is comfortable with weekly updates — as long as owners and deadlines remain clearly visible between syncs.`);
+  }
+
+  // Work preference tip
+  if (data.workPreference === "independent") {
+    tips.push(`Give ${name} a clear task with a clear deadline and let them work — they'll be more productive with space than with check-ins.`);
+  } else if (data.workPreference === "collaborative") {
+    tips.push(`${name} thrives on team energy — involve them in discussions and decisions, not just delivery.`);
+  }
+
+  return tips.slice(0, 4);
+}
+
+function renderList(container, values) {
+  container.innerHTML = "";
+  values.forEach((value) => {
+    const item = document.createElement("li");
+    item.textContent = value;
+    container.appendChild(item);
+  });
+}
+
+function renderScoreBars(ranking) {
+  scoreBars.innerHTML = "";
+
+  ranking.slice(0, 3).forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "score-row";
+    row.innerHTML = `
+      <div class="score-row-head">
+        <span>${escapeHtml(item.role)}</span>
+        <span>${item.score} pts</span>
+      </div>
+      <div class="score-track">
+        <div class="score-fill" data-target="${item.percent}"></div>
+      </div>
+    `;
+    scoreBars.appendChild(row);
+  });
+
+  // Animate bars after a tiny delay
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      document.querySelectorAll(".score-fill").forEach((bar) => {
+        bar.style.width = bar.dataset.target + "%";
+      });
+    }, 60);
+  });
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function normalizeWhitespace(text) {
+  return String(text).replace(/\s+/g, " ").trim();
+}
+
+function isReadableRequirementText(text) {
+  const value = normalizeWhitespace(text);
+  if (value.length < 18) return false;
+
+  const words = value.split(" ").filter(Boolean);
+  if (words.length < 4) return false;
+
+  const asciiFriendlyChars = (value.match(/[A-Za-z0-9\s.,:;()&/\-'"%!?]/g) || []).length;
+  const letters = (value.match(/[A-Za-z]/g) || []).length;
+  const nonAscii = (value.match(/[^\x00-\x7F]/g) || []).length;
+  const digits = (value.match(/\d/g) || []).length;
+
+  const asciiRatio = asciiFriendlyChars / value.length;
+  const letterRatio = letters / value.length;
+  const nonAsciiRatio = nonAscii / value.length;
+  const digitRatio = digits / value.length;
+
+  if (asciiRatio < 0.82) return false;
+  if (letterRatio < 0.45) return false;
+  if (nonAsciiRatio > 0.08) return false;
+  if (digitRatio > 0.35) return false;
+
+  return true;
+}
+
+function extractRequirementsFromText(rawText) {
+  if (!rawText || !rawText.trim()) return [];
+
+  const normalizedLines = rawText
+    .replace(/\r/g, "")
+    .split("\n")
+    .map((line) => normalizeWhitespace(line))
+    .filter(Boolean)
+    .filter((line) => isReadableRequirementText(line));
+
+  const extracted = [];
+
+  normalizedLines.forEach((line) => {
+    const isBullet = /^([-*]|\d+[.)])\s+/.test(line);
+    const hasSignal = /(must|should|required|deliverable|deadline|submit|presentation|report|analysis|research|format|rubric|meeting|slide|team|milestone|summary)/i.test(line);
+    if (isBullet || hasSignal) {
+      extracted.push(line.replace(/^([-*]|\d+[.)])\s+/, "").slice(0, 180));
+    }
+  });
+
+  if (extracted.length === 0) {
+    return rawText
+      .split(/(?<=[.!?])\s+/)
+      .map((sentence) => normalizeWhitespace(sentence))
+      .filter((sentence) => sentence.length > 25)
+      .filter((sentence) => isReadableRequirementText(sentence))
+      .slice(0, 6);
+  }
+
+  return [...new Set(extracted)].slice(0, 8);
+}
+
+function readRequirementContext() {
+  const typedRequirements = extractRequirementsFromText(requirementsTextInput.value);
+  return {
+    fileName: "",
+    parseNote: typedRequirements.length > 0 ? "Used pasted project requirements." : "",
+    requirements: typedRequirements,
+    hasUpload: typedRequirements.length > 0,
+    usedRequirements: typedRequirements.length > 0
+  };
+}
+
+function mapRequirementToTask(requirement, role) {
+  const req = requirement.toLowerCase();
+
+  if (role === "Project Manager") {
+    if (/deadline|timeline|schedule|milestone|submit/.test(req)) return `Own the timeline and milestone tracking for: ${requirement}`;
+    if (/meeting|team|communication|update/.test(req)) return `Set the coordination plan and accountability checkpoints for: ${requirement}`;
+    return `Break this requirement into owners and deadlines: ${requirement}`;
+  }
+
+  if (role === "Research Lead") {
+    if (/research|source|citation|evidence|reference/.test(req)) return `Lead the evidence gathering needed for: ${requirement}`;
+    if (/report|summary|background/.test(req)) return `Build the source-backed content foundation for: ${requirement}`;
+    return `Gather the supporting information required for: ${requirement}`;
+  }
+
+  if (role === "Presentation Lead") {
+    if (/presentation|slide|pitch|visual|speak/.test(req)) return `Turn this requirement into presentation-ready content: ${requirement}`;
+    return `Translate this requirement into a clear team story and visual message: ${requirement}`;
+  }
+
+  if (role === "Data & Analysis Lead") {
+    if (/data|analysis|metric|calculate|model|chart|table/.test(req)) return `Own the analysis and evidence design for: ${requirement}`;
+    return `Identify the logical or quantitative support needed for: ${requirement}`;
+  }
+
+  if (role === "Editor & Quality Lead") {
+    if (/format|rubric|quality|edit|proofread|final/.test(req)) return `Own the quality-control check for: ${requirement}`;
+    if (/report|write|summary/.test(req)) return `Refine the written deliverable for: ${requirement}`;
+    return `Review this requirement for clarity, consistency, and final polish: ${requirement}`;
+  }
+
+  if (role === "Communications Coordinator") {
+    if (/meeting|communication|update|team|coordination/.test(req)) return `Coordinate team communication for: ${requirement}`;
+    return `Keep the team aligned on status and handoffs for: ${requirement}`;
+  }
+
+  return `Support this requirement: ${requirement}`;
+}
+
+function getPersonalizedTasks(role, data) {
+  const name = data.name.split(" ")[0];
+  const has = (s) => data.strengths.includes(s);
+  const tasks = [];
+
+  if (role === "Project Manager") {
+    // Task 1: timeline/scheduling — varies by work pace
+    if (data.workPace === "early") {
+      tasks.push(`Build the project timeline in week one and set internal draft deadlines 2–3 days before the real ones — your habit of finishing early is the team's best buffer against last-minute chaos.`);
+    } else if (data.workPace === "deadline") {
+      tasks.push(`Create a milestone tracker with hard intermediate checkpoints — your natural deadline-focus works well here, but the team will need earlier visible deadlines to stay on track with you.`);
+    } else {
+      tasks.push(`Own the milestone tracker and update it steadily each week — your consistent work pace means the team can count on you for a reliable progress picture.`);
+    }
+    // Task 2: communication — varies by channel preference
+    if (data.channel === "meetings") {
+      tasks.push(`Run a short weekly sync to confirm owners, blockers, and next steps — always follow it with a written summary so decisions don't evaporate between meetings.`);
+    } else if (data.channel === "chat") {
+      tasks.push(`Post a structured weekly status update in the team chat with clear task owners, deadlines, and any open blockers — keep it brief so people actually read it.`);
+    } else {
+      tasks.push(`Send a concise weekly email listing who owns what and what's due next — a simple table format is more effective than a paragraph.`);
+    }
+    // Task 3: friction prevention — varies by frustration
+    if (data.frustration === "unclearRoles") {
+      tasks.push(`Draft a one-page role and responsibility breakdown at kickoff and share it with everyone — your sensitivity to role confusion means you'll spot ownership gaps before they become problems.`);
+    } else if (data.frustration === "missedDeadlines") {
+      tasks.push(`Call out deadline drift early and visibly — your low tolerance for missed deadlines will serve the team well as long as you raise the flag in time for course correction, not after.`);
+    } else if (data.frustration === "unevenWorkload") {
+      tasks.push(`Review task assignments weekly to make sure no one person is carrying too much — your awareness of workload imbalance is an asset when you use it proactively.`);
+    } else {
+      tasks.push(`Identify and surface blockers in the first 48 hours of each project phase before they compound into larger delays.`);
+    }
+  }
+
+  else if (role === "Research Lead") {
+    // Task 1: sourcing — varies by work preference
+    if (data.workPreference === "independent") {
+      tasks.push(`Take the lead on finding, evaluating, and validating sources — your preference for independent work means you'll do this better working solo than in group sessions.`);
+    } else {
+      tasks.push(`Coordinate the evidence-gathering phase with other team members, assigning specific source areas to each person and synthesizing what comes back into a unified base.`);
+    }
+    // Task 2: organization — varies by structure preference
+    if (data.structure === "structured") {
+      tasks.push(`Create a structured research brief early — a short document outlining the key questions, source types, and what counts as reliable evidence for this project.`);
+    } else {
+      tasks.push(`Build a shared research log that the team can add to — organize findings by theme rather than by source so they're usable during writing and analysis phases.`);
+    }
+    // Task 3: gap detection — varies by pace
+    if (data.workPace === "steady") {
+      tasks.push(`Work through the evidence systematically and flag missing information early — your steady pace means you'll surface gaps while there's still time to fill them.`);
+    } else if (data.workPace === "early") {
+      tasks.push(`Complete the core research before the team expects it — hand off a structured findings summary early enough that the analysis and writing phases have a solid foundation to build on.`);
+    } else {
+      tasks.push(`Prioritize the highest-impact sources first so that even if research runs long, the most critical evidence is already in hand before the deadline crunch.`);
+    }
+  }
+
+  else if (role === "Presentation Lead") {
+    // Task 1: narrative — varies by leadership
+    if (data.leadership === "lead") {
+      tasks.push(`Take ownership of the overall presentation narrative and structure — decide the story arc, set the slide framework, and make sure every section connects back to the core message.`);
+    } else {
+      tasks.push(`Collaborate with the team to shape the presentation narrative — gather the key messages from each person's work area and weave them into a coherent story.`);
+    }
+    // Task 2: slides/visuals — varies by strengths
+    if (has("slides") && has("creativity")) {
+      tasks.push(`Design the slide deck with visual consistency and creative clarity — your slide design and creativity strengths mean you can elevate the team's ideas beyond plain text and bullet points.`);
+    } else if (has("slides")) {
+      tasks.push(`Own the slide structure and visual layout — make sure the deck looks polished and consistent from start to finish before the final rehearsal.`);
+    } else {
+      tasks.push(`Focus on slide flow and clarity rather than decoration — a clean, well-organized deck that guides the audience logically through the argument is more effective than a visually busy one.`);
+    }
+    // Task 3: delivery — varies by channel/pace
+    if (data.channel === "meetings" || data.workPreference === "collaborative") {
+      tasks.push(`Lead at least one full rehearsal with the team before the real presentation — your comfort in live settings means you're the right person to build everyone's confidence on delivery day.`);
+    } else if (data.workPace === "deadline") {
+      tasks.push(`Lock the final slide content at least one day before the presentation so you have dedicated time for delivery prep — your peak-energy-near-deadline style works for polish, not for building slides from scratch.`);
+    } else {
+      tasks.push(`Rehearse the spoken delivery as much as the visual design — the strongest presentations are practiced out loud, not just reviewed silently.`);
+    }
+  }
+
+  else if (role === "Data & Analysis Lead") {
+    // Task 1: analytical work — varies by work preference
+    if (data.workPreference === "independent") {
+      tasks.push(`Own the core analysis end-to-end — your independent work style means you'll produce more reliable, consistent results working through the data yourself rather than dividing it across multiple people.`);
+    } else {
+      tasks.push(`Lead the analysis phase and loop in other team members to sense-check your findings — a second perspective on the numbers often catches assumptions the lead analyst stops seeing.`);
+    }
+    // Task 2: insight translation — varies by structure
+    if (data.structure === "structured") {
+      tasks.push(`Build a structured analysis framework before diving into the data — define what you're measuring, why it matters, and what a meaningful finding would look like before you start.`);
+    } else {
+      tasks.push(`Explore the data flexibly first, then structure the findings into a clear takeaway before handing them off to the writing or presentation team.`);
+    }
+    // Task 3: quality check — varies by pace
+    if (data.workPace === "steady") {
+      tasks.push(`Work through assumptions and edge cases methodically — your steady pace gives you time to check the logic before the team builds arguments on top of your conclusions.`);
+    } else if (data.workPace === "early") {
+      tasks.push(`Complete the analysis early enough that other team members have time to build on your findings — analysis that arrives at the last minute doesn't get used well.`);
+    } else {
+      tasks.push(`Identify the most critical analytical question first and complete it before moving to supporting analysis — deadline pressure makes it tempting to work broadly, but depth on the core question matters more.`);
+    }
+  }
+
+  else if (role === "Editor & Quality Lead") {
+    // Task 1: review process — varies by pace
+    if (data.workPace === "early") {
+      tasks.push(`Set a personal internal deadline to receive the draft at least 3–4 days before final submission — your early-finishing habit means you'll use that buffer well, while teammates who cut it close will benefit from your catches.`);
+    } else {
+      tasks.push(`Negotiate a firm handoff deadline for the draft from the rest of the team — you cannot do this role properly if you receive content the night before submission.`);
+    }
+    // Task 2: quality criteria — varies by strengths
+    if (has("writing") && has("detail")) {
+      tasks.push(`Do a full pass for writing clarity, internal consistency, and rubric alignment — your combination of writing ability and detail orientation means you'll catch both stylistic issues and structural gaps.`);
+    } else if (has("writing")) {
+      tasks.push(`Focus your review on writing quality and clarity — rewrite any sections that are unclear or inconsistent in tone before the team finalizes the document.`);
+    } else {
+      tasks.push(`Work through the document against the project rubric or requirements point by point — flag anything that's missing, inconsistent, or below standard before final submission.`);
+    }
+    // Task 3: process — varies by frustration
+    if (data.frustration === "missedDeadlines") {
+      tasks.push(`Build a review checklist and share it with the team at the start of the project — your sensitivity to missed deadlines means you'll enforce the review timeline, which is the single biggest risk to quality.`);
+    } else if (data.frustration === "poorCommunication") {
+      tasks.push(`Create a shared running document where the team can flag inconsistencies and open questions as they write — catching issues collaboratively during drafting is faster than finding them all in a final review.`);
+    } else {
+      tasks.push(`Do a final read-through from the audience's perspective, not the team's — check that the document makes sense to someone who hasn't been working on it all week.`);
+    }
+  }
+
+  else if (role === "Communications Coordinator") {
+    // Task 1: cadence setup — varies by update frequency
+    if (data.updateFrequency === "daily") {
+      tasks.push(`Own a short daily status update for the team — a 3-line async message each morning (what's done, what's in progress, any blockers) costs almost no time and prevents a surprising amount of confusion.`);
+    } else if (data.updateFrequency === "twiceWeekly") {
+      tasks.push(`Run a twice-weekly check-in — one to review progress mid-week and one to confirm the plan before the weekend — and send a brief written summary after each.`);
+    } else {
+      tasks.push(`Own the weekly team update and make sure it goes out on a predictable day so people know when to expect it — consistency matters more than frequency for keeping a team aligned.`);
+    }
+    // Task 2: decision documentation — varies by channel
+    if (data.channel === "chat") {
+      tasks.push(`After every major team decision or discussion, post a clear summary in the group chat with the outcome and any action items — decisions that aren't written down get relitigated constantly.`);
+    } else if (data.channel === "meetings") {
+      tasks.push(`Take notes during team meetings and distribute a concise written summary within a few hours — your comfort in live settings gives you an edge in capturing what actually matters while the room is still in context.`);
+    } else {
+      tasks.push(`Write a brief decision log after major team discussions and circulate it by email — this creates a single reference point everyone can check rather than relying on memory.`);
+    }
+    // Task 3: friction reduction — varies by frustration
+    if (data.frustration === "poorCommunication") {
+      tasks.push(`Proactively surface gaps and silences — if a team member hasn't checked in or a question has been unanswered for more than a day, follow up directly rather than waiting for things to sort themselves out.`);
+    } else if (data.frustration === "unclearRoles") {
+      tasks.push(`Keep a visible task ownership list and update it whenever responsibilities shift — your awareness of role confusion means you'll notice when assignments are getting unclear before other team members do.`);
+    } else {
+      tasks.push(`Create a shared space where the team can quickly see who owns what and what the current status is — even a simple pinned message or shared doc reduces more confusion than most people expect.`);
+    }
+  }
+
+  return tasks;
+}
+
+function buildRoleTasks(role, data, requirements) {
+  if (requirements && requirements.length > 0) {
+    const mappedTasks = requirements.slice(0, 3).map(r => mapRequirementToTask(r, role));
+    const fillerTasks = getPersonalizedTasks(role, data).slice(0, Math.max(0, 3 - mappedTasks.length));
+    return [...mappedTasks, ...fillerTasks];
+  }
+  return getPersonalizedTasks(role, data);
+}
+
+function buildProfile(data, requirementContext) {
+  const scoring = scoreProfile(data);
+  const title = scoring.topRole.role;
+  const rawReasons = scoring.topRole.reasons.slice(0, 4);
+  const tasks = buildRoleTasks(title, data, requirementContext.requirements);
+
+  return {
+    ...data,
+    title,
+    summary: buildSummary(data, title, scoring.secondRole, requirementContext),
+    confidence: buildConfidence(scoring.topRole.score, scoring.secondRole.score),
+    ranking: scoring.ranking,
+    fitReasons: buildFitReasons(data, title, rawReasons),
+    tasks,
+    taskSource: requirementContext.usedRequirements
+      ? "Based on the pasted requirements."
+      : "Personalized from survey answers.",
+    requirementFileName: requirementContext.fileName,
+    requirementParseNote: requirementContext.parseNote,
+    requirements: requirementContext.requirements,
+    risks: buildRisks(data, title),
+    collaborationTips: buildCollaborationTips(data, title)
+  };
+}
+
+function showProfile(profile) {
+  latestProfile = profile;
+  emptyResultState.classList.add("hidden");
+  resultContent.classList.remove("hidden");
+  resultCard.classList.remove("empty-state");
+  exportProfileBtn.classList.remove("hidden");
+
+  resultName.textContent = profile.name;
+  resultTitle.textContent = profile.title;
+  confidenceBadge.textContent = profile.confidence;
+  resultSummary.textContent = profile.summary;
+  scoreNote.textContent = "Top 3";
+  taskSourceNote.textContent = profile.taskSource;
+
+  renderScoreBars(profile.ranking);
+  renderList(fitReasons, profile.fitReasons);
+  renderList(taskList, profile.tasks);
+  renderList(riskList, profile.risks);
+  renderList(collaborationList, profile.collaborationTips);
+
+  if (profile.requirements.length > 0 || profile.requirementFileName || profile.requirementParseNote) {
+    requirementsBlock.classList.remove("hidden");
+    requirementMeta.textContent = [profile.requirementFileName, profile.requirementParseNote].filter(Boolean).join(" | ");
+    renderList(
+      requirementList,
+      profile.requirements.length > 0 ? profile.requirements : ["No pasted requirement lines were used."]
+    );
+  } else {
+    requirementsBlock.classList.add("hidden");
+    requirementMeta.textContent = "";
+    requirementList.innerHTML = "";
+  }
+}
+
+function createProfileFromForm() {
+  const data = readForm();
+  if (!validateForm(data)) {
+    return null;
+  }
+
+  const requirementContext = readRequirementContext();
+  return buildProfile(data, requirementContext);
+}
+
+function updateTeamButtons() {
+  teamReportBtn.disabled = savedMembers.length < getExpectedTeamSize();
+  exportTeamBtn.classList.toggle("hidden", !latestTeamReport);
+}
+
+function getExpectedTeamSize() {
+  const value = Number(expectedTeamSizeInput.value);
+  if (!Number.isFinite(value) || value < 2) return 2;
+  return Math.min(12, Math.floor(value));
+}
+
+function clearProfileResult() {
+  latestProfile = null;
+  resultContent.classList.add("hidden");
+  emptyResultState.classList.remove("hidden");
+  resultCard.classList.add("empty-state");
+  exportProfileBtn.classList.add("hidden");
+  resultName.textContent = "";
+  resultTitle.textContent = "";
+  confidenceBadge.textContent = "";
+  resultSummary.textContent = "";
+  scoreBars.innerHTML = "";
+  fitReasons.innerHTML = "";
+  taskList.innerHTML = "";
+  riskList.innerHTML = "";
+  collaborationList.innerHTML = "";
+  taskSourceNote.textContent = "";
+  scoreNote.textContent = "";
+  requirementsBlock.classList.add("hidden");
+  requirementMeta.textContent = "";
+  requirementList.innerHTML = "";
+}
+
+function assignDistinctTeamTitles(members) {
+  const roles = Object.keys(roleLibrary);
+  if (members.length === 0) return [];
+
+  if (members.length > roles.length) {
+    const usedTitles = new Set();
+
+    return members.map((member) => {
+      const preferredRole = member.ranking[0]?.role || member.title;
+      let teamTitle = preferredRole;
+      let variant = 2;
+
+      while (usedTitles.has(teamTitle)) {
+        teamTitle = `${preferredRole} ${variant}`;
+        variant += 1;
+      }
+
+      usedTitles.add(teamTitle);
+
+      return {
+        ...member,
+        baseTitle: preferredRole,
+        teamTitle
+      };
+    });
+  }
+
+  const roleScores = members.map((member) => {
+    const scores = new Map();
+    member.ranking.forEach((item) => scores.set(item.role, item.score));
+    roles.forEach((role) => {
+      if (!scores.has(role)) scores.set(role, 0);
+    });
+    return scores;
+  });
+
+  const memo = new Map();
+
+  function solve(memberIndex, usedMask) {
+    const key = `${memberIndex}-${usedMask}`;
+    if (memo.has(key)) return memo.get(key);
+
+    if (memberIndex === members.length) {
+      return { score: 0, chosenRoles: [] };
+    }
+
+    let best = { score: Number.NEGATIVE_INFINITY, chosenRoles: [] };
+
+    roles.forEach((role, roleIndex) => {
+      const bit = 1 << roleIndex;
+      if (usedMask & bit) return;
+
+      const next = solve(memberIndex + 1, usedMask | bit);
+      const totalScore = (roleScores[memberIndex].get(role) || 0) + next.score;
+
+      if (totalScore > best.score) {
+        best = {
+          score: totalScore,
+          chosenRoles: [role, ...next.chosenRoles]
+        };
+      }
+    });
+
+    memo.set(key, best);
+    return best;
+  }
+
+  const bestPlan = solve(0, 0).chosenRoles;
+
+  return members.map((member, index) => ({
+    ...member,
+    baseTitle: bestPlan[index],
+    teamTitle: bestPlan[index]
+  }));
+}
+
+function renderSavedMembers() {
+  const assignedMembers = assignDistinctTeamTitles(savedMembers);
+  const expectedTeamSize = getExpectedTeamSize();
+  memberCount.textContent = `${savedMembers.length} of ${expectedTeamSize} saved`;
+
+  if (savedMembers.length === 0) {
+    memberList.className = "member-list empty-list";
+    memberList.textContent = "Saved people will appear here.";
+    updateTeamButtons();
+    return;
+  }
+
+  memberList.className = "member-list";
+  memberList.innerHTML = "";
+
+  assignedMembers.forEach((member) => {
+    const card = document.createElement("article");
+    card.className = "member-card";
+    card.innerHTML = `
+      <h3>${escapeHtml(member.name)}</h3>
+      <p>${escapeHtml(member.teamTitle)}</p>
+      <span class="member-meta">${escapeHtml(member.confidence)}</span>
+    `;
+    memberList.appendChild(card);
+  });
+
+  updateTeamButtons();
+}
+
+function mostCommon(values) {
+  const counts = new Map();
+  values.forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
+
+  let winner = "";
+  let highest = -1;
+  counts.forEach((count, value) => {
+    if (count > highest) {
+      highest = count;
+      winner = value;
+    }
+  });
+
+  return winner;
+}
+
+function detectTeamFriction(members) {
+  const issues = [];
+
+  if (members.some((member) => member.workPreference === "independent") && members.some((member) => member.workPreference === "collaborative")) {
+    issues.push("Work-style mismatch: some people prefer independence while others want more collaboration.");
+  }
+
+  if (members.filter((member) => member.leadership === "lead").length > 1) {
+    issues.push("Leadership overlap: more than one member may want to lead.");
+  }
+
+  if (members.some((member) => member.workPace === "deadline")) {
+    issues.push("Deadline pressure: some work may bunch up late.");
+  }
+
+  if (members.some((member) => member.hours <= 4)) {
+    issues.push("Capacity risk: at least one member has limited weekly time.");
+  }
+
+  const frequentFrustration = mostCommon(members.map((member) => member.frustration));
+  if (frequentFrustration === "poorCommunication") {
+    issues.push("Communication risk: the team should keep updates visible.");
+  }
+
+  if (frequentFrustration === "unevenWorkload") {
+    issues.push("Fairness risk: work should be tracked clearly.");
+  }
+
+  if (issues.length === 0) {
+    issues.push("No major team-wide friction signals were found.");
+  }
+
+  return issues;
+}
+
+function buildTeamPlan(members) {
+  const plan = [
+    "Run one short weekly team meeting.",
+    "Use a shared task board with owners and due dates.",
+    "Set an internal draft deadline before the final deadline.",
+    "Write down decisions after major updates."
+  ];
+
+  const commonChannel = mostCommon(members.map((member) => member.channel));
+  if (commonChannel === "chat") {
+    plan.push("Use chat for day-to-day updates and pin key decisions.");
+  }
+
+  if (commonChannel === "email") {
+    plan.push("Use email for summaries and decisions.");
+  }
+
+  if (commonChannel === "meetings") {
+    plan.push("Keep meetings short and send written next steps.");
+  }
+
+  const commonUpdateFrequency = mostCommon(members.map((member) => member.updateFrequency));
+  if (commonUpdateFrequency === "daily") {
+    plan.push("Use short daily updates.");
+  }
+
+  if (commonUpdateFrequency === "weekly") {
+    plan.push("Add one midweek checkpoint.");
+  }
+
+  return plan;
+}
+
+function renderAssignments(members) {
+  assignmentList.innerHTML = "";
+
+  members.forEach((member) => {
+    const card = document.createElement("article");
+    card.className = "assignment-card";
+    const tasks = member.tasks.slice(0, 3).map((task) => `<li>${escapeHtml(task)}</li>`).join("");
+    const docLine = member.requirements.length > 0
+      ? `<p class="assignment-note">Requirement-based tasks included.</p>`
+      : "";
+    const referenceRole = member.baseTitle || member.title;
+
+    card.innerHTML = `
+      <h3>${escapeHtml(member.name)} — ${escapeHtml(member.teamTitle || member.title)}</h3>
+      <p>${escapeHtml(roleLibrary[referenceRole].summary)}</p>
+      <p style="font-size:0.82rem;color:var(--blue);margin-top:-6px;margin-bottom:10px;">
+        ${escapeHtml(member.hours)} hrs/week · ${escapeHtml(normalizeLabel(member.channel))} · ${escapeHtml(normalizeLabel(member.workPreference))}
+      </p>
+      ${docLine}
+      <ul>${tasks}</ul>
+    `;
+    assignmentList.appendChild(card);
+  });
+}
+
+function showTeamReport() {
+  const assignedMembers = assignDistinctTeamTitles(savedMembers);
+  const friction = detectTeamFriction(savedMembers);
+  const plan = buildTeamPlan(savedMembers);
+
+  latestTeamReport = {
+    members: assignedMembers.map((member) => ({ ...member })),
+    friction,
+    plan,
+    generatedAt: new Date().toLocaleString()
+  };
+
+  teamSummary.textContent = `${savedMembers.length} members analyzed with distinct titles.`;
+  renderAssignments(assignedMembers);
+  renderList(frictionList, friction);
+  renderList(planList, plan);
+
+  teamReportCard.classList.remove("hidden");
+  exportTeamBtn.classList.remove("hidden");
+  updateTeamButtons();
+  teamReportCard.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function resetFormOnly() {
+  form.reset();
+  requirementsTextInput.value = "";
+  document.getElementById("name").focus();
+}
+
+function clearMemberFieldsPreserveRequirements() {
+  document.getElementById("name").value = "";
+  document.getElementById("leadership").value = "";
+  document.querySelectorAll('input[name="strengths"]').forEach((input) => {
+    input.checked = false;
+  });
+  document.getElementById("preferredTask").value = "";
+  document.getElementById("structure").value = "";
+  document.getElementById("workPace").value = "";
+  document.getElementById("workPreference").value = "";
+  document.getElementById("channel").value = "";
+  document.getElementById("updateFrequency").value = "";
+  document.getElementById("hours").value = "";
+  document.getElementById("frustration").value = "";
+  document.getElementById("name").focus();
+}
+
+function buildProfileExportHtml(profile) {
+  const scoreRows = profile.ranking
+    .slice(0, 3)
+    .map((item) => `<li><strong>${escapeHtml(item.role)}</strong>: ${item.score} points</li>`)
+    .join("");
+
+  const taskRows = profile.tasks.map((task) => `<li>${escapeHtml(task)}</li>`).join("");
+  const fitRows = profile.fitReasons.map((reason) => `<li>${escapeHtml(reason)}</li>`).join("");
+  const riskRows = profile.risks.map((risk) => `<li>${escapeHtml(risk)}</li>`).join("");
+  const collaborationRows = profile.collaborationTips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join("");
+  const requirementRows = profile.requirements.length > 0
+    ? profile.requirements.map((requirement) => `<li>${escapeHtml(requirement)}</li>`).join("")
+    : "<li>No pasted requirement lines were used.</li>";
+
+  const requirementMetaText = profile.requirementParseNote || "No pasted project requirements were used.";
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(profile.name)} - Title Report</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 32px; color: #183247; background: #ffffff; }
+    h1, h2, h3 { color: #17344a; }
+    section { margin-bottom: 20px; padding: 18px; border: 1px solid #d7e0e8; border-radius: 14px; }
+    .meta { color: #587084; }
+    ul { line-height: 1.5; }
+    .badge { display: inline-block; padding: 8px 12px; border-radius: 999px; background: #e8f1f8; color: #17344a; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>${escapeHtml(profile.name)} - ${escapeHtml(profile.title)}</h1>
+  <p class="meta">Generated on ${escapeHtml(new Date().toLocaleString())}</p>
+  <p><span class="badge">${escapeHtml(profile.confidence)}</span></p>
+
+  <section>
+    <h2>Summary</h2>
+    <p>${escapeHtml(profile.summary)} ${escapeHtml(roleLibrary[profile.title].summary)}</p>
+  </section>
+
+  <section>
+    <h2>Top Role Scores</h2>
+    <ul>${scoreRows}</ul>
+  </section>
+
+  <section>
+    <h2>Why This Title Fits</h2>
+    <ul>${fitRows}</ul>
+  </section>
+
+  <section>
+    <h2>Recommended Tasks</h2>
+    <p class="meta">${escapeHtml(profile.taskSource)}</p>
+    <ul>${taskRows}</ul>
+  </section>
+
+  <section>
+    <h2>Requirement Signals Used</h2>
+    <p class="meta">${escapeHtml(requirementMetaText)}</p>
+    <ul>${requirementRows}</ul>
+  </section>
+
+  <section>
+    <h2>Possible Friction Points</h2>
+    <ul>${riskRows}</ul>
+  </section>
+
+  <section>
+    <h2>Suggested Collaboration Style</h2>
+    <ul>${collaborationRows}</ul>
+  </section>
+</body>
+</html>`;
+}
+
+function buildTeamExportHtml(report) {
+  const memberBlocks = report.members.map((member) => {
+    const tasks = member.tasks.slice(0, 3).map((task) => `<li>${escapeHtml(task)}</li>`).join("");
+    const requirements = member.requirements.length > 0
+      ? `<p><strong>Requirement signals:</strong></p><ul>${member.requirements.map((requirement) => `<li>${escapeHtml(requirement)}</li>`).join("")}</ul>`
+      : "";
+    const referenceRole = member.baseTitle || member.title;
+
+    return `
+      <section>
+        <h3>${escapeHtml(member.name)} - ${escapeHtml(member.teamTitle || member.title)}</h3>
+        <p>${escapeHtml(roleLibrary[referenceRole].summary)}</p>
+        <ul>${tasks}</ul>
+        ${requirements}
+      </section>
+    `;
+  }).join("");
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Team Overview Report</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 32px; color: #183247; background: #ffffff; }
+    h1, h2, h3 { color: #17344a; }
+    section { margin-bottom: 18px; padding: 18px; border: 1px solid #d7e0e8; border-radius: 14px; }
+    ul { line-height: 1.5; }
+    .meta { color: #587084; }
+  </style>
+</head>
+<body>
+  <h1>AI Team Role Optimizer - Team Overview</h1>
+  <p class="meta">Generated on ${escapeHtml(report.generatedAt)}</p>
+
+  <h2>Assigned Titles</h2>
+  ${memberBlocks}
+
+  <h2>Predicted Friction Points</h2>
+  <ul>${report.friction.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+
+  <h2>Suggested Collaboration Plan</h2>
+  <ul>${report.plan.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+</body>
+</html>`;
+}
+
+function downloadHtml(fileName, html) {
+  const blob = new Blob([html], { type: "text/html" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+// ── No external AI needed — fully local ──
+
+// ── Assignment section ──
+let selectedRoles = [];
+let confirmedRoles = [];
+let extractedRoleData = [];
+
+function toggleAssignmentSection() {
+  const toggle = document.getElementById("assignmentToggle");
+  const body = document.getElementById("assignmentBody");
+  const label = document.getElementById("toggleLabel");
+  body.classList.toggle("visible", toggle.checked);
+  label.textContent = toggle.checked ? "On" : "Off";
+  if (!toggle.checked) clearAssignment();
+}
+
+// ── Local role extraction — no AI needed ──
+const ROLE_KEYWORDS = {
+  "Project Manager": {
+    keywords: ["manage","plan","coordinate","timeline","schedule","deadline","milestone","organize","oversight","lead","project plan","gantt","scope","deliverable","tracking"],
+    tasks: ["Create and maintain the project timeline and milestone tracker","Coordinate task assignments and ensure everyone is on track","Run team check-ins and document decisions and action items"]
+  },
+  "Research Lead": {
+    keywords: ["research","source","literature","evidence","data collection","survey","interview","background","review","investigate","gather","analyze sources","bibliography","references","secondary"],
+    tasks: ["Find, evaluate, and synthesize relevant sources and evidence","Build a structured research brief with key findings for the team","Flag gaps in evidence and identify areas needing further investigation"]
+  },
+  "Presentation Lead": {
+    keywords: ["present","slides","deck","powerpoint","pitch","visual","audience","deliver","speech","narrate","story","communicate findings","present findings","showcase","demo"],
+    tasks: ["Design and structure the slide deck with a clear narrative arc","Coordinate rehearsal sessions and delivery preparation with the team","Ensure visuals are polished, consistent, and aligned with the message"]
+  },
+  "Data & Analysis Lead": {
+    keywords: ["data","analysis","analyze","quantitative","statistics","model","chart","graph","excel","spreadsheet","metrics","kpi","insight","measure","calculate","financial","numbers"],
+    tasks: ["Lead the quantitative analysis and produce key data insights","Build charts and data visualizations to support the team's arguments","Validate assumptions and check analytical conclusions for accuracy"]
+  },
+  "Editor & Quality Lead": {
+    keywords: ["edit","proofread","quality","review","polish","draft","writing","report","document","rubric","format","grammar","consistency","final check","submission"],
+    tasks: ["Review all written deliverables for clarity, consistency, and rubric alignment","Establish a team review process with clear handoff deadlines","Do a final read-through before submission from the audience's perspective"]
+  },
+  "Communications Coordinator": {
+    keywords: ["communicate","update","status","meeting","agenda","notes","summary","align","stakeholder","team communication","check-in","sync","inform","coordinate","message"],
+    tasks: ["Own the team communication rhythm — status updates, meeting agendas, and notes","Document key decisions and action items after every team discussion","Keep everyone aligned on responsibilities and progress throughout the project"]
+  }
+};
+
+function extractRolesLocally(text) {
+  const lower = text.toLowerCase();
+  const scores = {};
+
+  Object.entries(ROLE_KEYWORDS).forEach(([role, data]) => {
+    let score = 0;
+    data.keywords.forEach(kw => {
+      if (lower.includes(kw)) score++;
+    });
+    scores[role] = score;
+  });
+
+  // Sort by score, take top 4-5, always include at least 4
+  const sorted = Object.entries(scores)
+    .sort((a, b) => b[1] - a[1]);
+
+  // Always return at least 4 roles — top scorers first, rest as fallback
+  const topRoles = sorted.slice(0, 6).map(([role]) => ({
+    role,
+    tasks: ROLE_KEYWORDS[role].tasks
+  }));
+
+  // If fewer than 4 matched, pad with remaining roles
+  if (topRoles.length < 4) {
+    const existing = new Set(topRoles.map(r => r.role));
+    Object.keys(ROLE_KEYWORDS).forEach(role => {
+      if (!existing.has(role) && topRoles.length < 4) {
+        topRoles.push({ role, tasks: ROLE_KEYWORDS[role].tasks });
+      }
+    });
+  }
+
+  return topRoles;
+}
+
+function analyzeAssignment() {
+  const text = document.getElementById("assignmentText").value.trim();
+  if (!text) { alert("Please paste your assignment details first."); return; }
+
+  const btn = document.getElementById("analyzeAssignmentBtn");
+  btn.disabled = true;
+  btn.textContent = "Extracting roles...";
+
+  // Small timeout for visual feedback
+  setTimeout(() => {
+    try {
+      extractedRoleData = extractRolesLocally(text);
+      renderExtractedRoles(extractedRoleData);
+    } catch (err) {
+      alert("Error extracting roles: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✦ Extract Roles from Assignment";
+    }
+  }, 400);
+}
+
+function renderExtractedRoles(roles) {
+  const grid = document.getElementById("extractedRolesGrid");
+  grid.innerHTML = "";
+  selectedRoles = [];
+  updateSelectionCount();
+
+  roles.forEach((r, i) => {
+    const card = document.createElement("div");
+    card.className = "ext-role-card";
+    card.dataset.index = i;
+    card.innerHTML = `
+      <div class="check-mark">✓</div>
+      <div class="ext-role-name">${escapeHtml(r.role)}</div>
+      <ul class="ext-role-tasks">
+        ${r.tasks.slice(0, 3).map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+      </ul>
+    `;
+    card.addEventListener("click", () => toggleRoleCard(card, r.role));
+    grid.appendChild(card);
+  });
+
+  document.getElementById("extractedRolesWrap").classList.add("visible");
+}
+
+function toggleRoleCard(card, roleName) {
+  const already = selectedRoles.includes(roleName);
+  if (!already && selectedRoles.length >= 2) {
+    alert("You can only select up to 2 roles. Deselect one first.");
+    return;
+  }
+  if (already) {
+    selectedRoles = selectedRoles.filter(r => r !== roleName);
+    card.classList.remove("selected");
+  } else {
+    selectedRoles.push(roleName);
+    card.classList.add("selected");
+  }
+  updateSelectionCount();
+}
+
+function updateSelectionCount() {
+  document.getElementById("selectionCount").textContent = `${selectedRoles.length} / 2 selected`;
+  const btn = document.getElementById("confirmRolesBtn");
+  btn.classList.toggle("visible", selectedRoles.length > 0);
+}
+
+function confirmRoleSelection() {
+  if (selectedRoles.length === 0) return;
+  confirmedRoles = [...selectedRoles];
+
+  const banner = document.getElementById("selectedRolesBanner");
+  document.getElementById("selectedTag1").textContent = confirmedRoles[0];
+  const tag2 = document.getElementById("selectedTag2");
+  if (confirmedRoles[1]) { tag2.textContent = confirmedRoles[1]; tag2.style.display = ""; }
+  else { tag2.style.display = "none"; }
+
+  banner.classList.add("visible");
+  document.getElementById("extractedRolesGrid").style.opacity = "0.5";
+  document.getElementById("extractedRolesGrid").style.pointerEvents = "none";
+  document.getElementById("confirmRolesBtn").classList.remove("visible");
+
+  // Scroll to the profile form
+  document.querySelector(".survey-card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function clearAssignment() {
+  selectedRoles = [];
+  confirmedRoles = [];
+  extractedRoleData = [];
+  document.getElementById("assignmentText").value = "";
+  document.getElementById("extractedRolesWrap").classList.remove("visible");
+  document.getElementById("selectedRolesBanner").classList.remove("visible");
+}
+
+function clearConfirmedRoles() {
+  confirmedRoles = [];
+  document.getElementById("selectedRolesBanner").classList.remove("visible");
+  document.getElementById("extractedRolesGrid").style.opacity = "1";
+  document.getElementById("extractedRolesGrid").style.pointerEvents = "";
+  selectedRoles.forEach(role => {
+    // re-enable selection
+  });
+  updateSelectionCount();
+}
+
+// ── Factor confirmed roles into scoring ──
+function buildProfile_withAssignment(data) {
+  const requirementContext = {
+    requirements: [],
+    usedRequirements: false,
+    fileName: null,
+    parseNote: confirmedRoles.length > 0
+      ? `Member expressed interest in: ${confirmedRoles.join(", ")}`
+      : null
+  };
+
+  const scoring = scoreProfile(data);
+  let title = scoring.topRole.role;
+
+  // If member selected roles and their top confirmed role is in top 3 scored roles, prefer it
+  if (confirmedRoles.length > 0) {
+    const top3 = scoring.ranking.slice(0, 3).map(r => r.role);
+    const preferred = confirmedRoles.find(r => top3.includes(r));
+    if (preferred) title = preferred;
+  }
+
+  const rawReasons = scoring.topRole.reasons.slice(0, 4);
+  const tasks = buildRoleTasks(title, data, requirementContext);
+
+  return {
+    ...data,
+    title,
+    summary: buildSummary(data, title, scoring.secondRole, requirementContext),
+    confidence: buildConfidence(scoring.topRole.score, scoring.secondRole.score),
+    ranking: scoring.ranking,
+    fitReasons: buildFitReasons(data, title, rawReasons),
+    tasks,
+    taskSource: "Personalized from survey answers.",
+    requirementFileName: null,
+    requirementParseNote: requirementContext.parseNote,
+    requirements: [],
+    risks: buildRisks(data, title),
+    collaborationTips: buildCollaborationTips(data, title)
+  };
+}
+
+generateBtn.addEventListener("click", () => {
+  const data = readForm();
+  if (!validateForm(data)) return;
+  const profile = buildProfile_withAssignment(data);
+  showProfile(profile);
+});
+
+saveMemberBtn.addEventListener("click", () => {
+  const expectedTeamSize = getExpectedTeamSize();
+  if (savedMembers.length >= expectedTeamSize) {
+    alert("The full team is already saved. Clear the team list or increase the full team size to add more people.");
+    return;
+  }
+
+  const data = readForm();
+  if (!validateForm(data)) return;
+
+  const alreadySaved = savedMembers.some((m) => m.name.toLowerCase() === data.name.toLowerCase());
+  if (alreadySaved) {
+    alert("A person with that name is already in the team list.");
+    return;
+  }
+
+  const profile = buildProfile_withAssignment(data);
+  clearProfileResult();
+  savedMembers.push(profile);
+  latestTeamReport = null;
+  teamReportCard.classList.add("hidden");
+  exportTeamBtn.classList.add("hidden");
+  renderSavedMembers();
+  clearMemberFieldsPreserveRequirements();
+
+  if (savedMembers.length === expectedTeamSize) {
+    showTeamReport();
+  }
+});
+
+resetBtn.addEventListener("click", () => {
+  resetFormOnly();
+});
+
+teamReportBtn.addEventListener("click", () => {
+  if (savedMembers.length < getExpectedTeamSize()) {
+    alert("Save the full team first to generate the team overview.");
+    return;
+  }
+  showTeamReport();
+});
+
+clearTeamBtn.addEventListener("click", () => {
+  savedMembers.length = 0;
+  latestTeamReport = null;
+  renderSavedMembers();
+  teamReportCard.classList.add("hidden");
+  exportTeamBtn.classList.add("hidden");
+});
+
+expectedTeamSizeInput.addEventListener("input", () => {
+  renderSavedMembers();
+
+  if (savedMembers.length >= getExpectedTeamSize()) {
+    showTeamReport();
+  } else {
+    latestTeamReport = null;
+    teamReportCard.classList.add("hidden");
+    exportTeamBtn.classList.add("hidden");
+    updateTeamButtons();
+  }
+});
+
+exportProfileBtn.addEventListener("click", () => {
+  if (!latestProfile) {
+    alert("Generate a report first, then export it.");
+    return;
+  }
+
+  const safeName = latestProfile.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "team-member";
+  downloadHtml(`${safeName}-title-report.html`, buildProfileExportHtml(latestProfile));
+});
+
+exportTeamBtn.addEventListener("click", () => {
+  if (!latestTeamReport) {
+    alert("Generate the team overview first, then export it.");
+    return;
+  }
+
+  downloadHtml("team-overview-report.html", buildTeamExportHtml(latestTeamReport));
+});
+
+renderSavedMembers();
+
+  </script>
+</body>
+</html>
